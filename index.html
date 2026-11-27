@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261127c">
 </head>
 
 <body data-pagina="inicio">
@@ -34,17 +34,19 @@
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
         <ul class="nav__lista">
-          <li class="nav__item tem-sub">
-            <a href="/#servicos" class="nav__link">Serviços <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-            <ul class="sub"><li><a href="/servicos/landing-page/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg><span><strong>Landing page</strong><small>a partir de R$ 900</small></span></a></li><li><a href="/servicos/site-institucional/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9l8 3v9M8 8h.01M8 12h.01M8 16h.01M16 15h.01M16 18h.01M2 21h20"/></svg><span><strong>Site institucional</strong><small>a partir de R$ 1.800</small></span></a></li><li><a href="/servicos/sistema-sob-medida/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span><strong>Sistema sob medida</strong><small>a partir de R$ 5.000</small></span></a></li><li class="sub__extra"><a href="/garantia/#manutencao">Manutenção mensal · a partir de R$ 99/mês</a></li></ul>
+          <li class="nav__item">
+            <button type="button" class="nav__link nav__grupo" aria-expanded="false" aria-controls="menu-servicos">Serviços <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu" id="menu-servicos"><ul><li><a href="/servicos/landing-page/"><span class="menu__nome">Landing page</span><span class="menu__meta">a partir de R$ 900</span></a></li><li><a href="/servicos/site-institucional/"><span class="menu__nome">Site institucional</span><span class="menu__meta">a partir de R$ 1.800</span></a></li><li><a href="/servicos/sistema-sob-medida/"><span class="menu__nome">Sistema sob medida</span><span class="menu__meta">a partir de R$ 5.000</span></a></li></ul><a class="menu__rodape" href="/garantia/">Garantia de 90 dias + monitoramento <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </li>
-          <li class="nav__item tem-sub">
-            <a href="/#projetos" class="nav__link">Projetos <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-            <ul class="sub"><li><a href="/projetos/rodokarlla/"><span><strong>RODOKARLLA</strong><small>Site institucional</small></span></a></li><li><a href="/projetos/porto-rural/"><span><strong>Porto Rural</strong><small>Sistema sob medida</small></span></a></li><li><a href="/projetos/uivo/"><span><strong>Uivo</strong><small>Produto próprio</small></span></a></li></ul>
+          <li class="nav__item">
+            <button type="button" class="nav__link nav__grupo" aria-expanded="false" aria-controls="menu-projetos">Projetos <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu" id="menu-projetos"><ul><li><a href="/projetos/rodokarlla/"><span class="menu__nome">RODOKARLLA</span><span class="menu__meta">Site institucional</span></a></li><li><a href="/projetos/porto-rural/"><span class="menu__nome">Porto Rural</span><span class="menu__meta">Sistema sob medida</span></a></li><li><a href="/projetos/uivo/"><span class="menu__nome">Uivo</span><span class="menu__meta">Produto próprio</span></a></li></ul><a class="menu__rodape" href="/#projetos">Ver todos os projetos <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </li>
-          <li class="nav__item"><a href="/#como-trabalho" class="nav__link">Como trabalho</a></li>
-          <li class="nav__item"><a href="/garantia/" class="nav__link">Garantia</a></li>
-          <li class="nav__item"><a href="/duvidas/" class="nav__link">Dúvidas</a></li>
+          <li class="nav__item">
+            <button type="button" class="nav__link nav__grupo" aria-expanded="false" aria-controls="menu-trabalho">Como trabalho <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu" id="menu-trabalho"><ul><li><a href="/#como-trabalho"><span class="menu__nome">Como funciona</span></a></li><li><a href="/garantia/"><span class="menu__nome">Garantia de 90 dias</span></a></li><li><a href="/garantia/#manutencao"><span class="menu__nome">Manutenção mensal</span><span class="menu__meta">R$ 99/mês</span></a></li><li><a href="/duvidas/"><span class="menu__nome">Dúvidas frequentes</span></a></li><li><a href="/#sobre"><span class="menu__nome">Quem faz</span></a></li></ul></div>
+          </li>
+          <li class="nav__item"><a href="/#sobre" class="nav__link">Quem faz</a></li>
         </ul>
         <a class="btn btn--p btn--pq" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
       </nav>
@@ -240,19 +242,35 @@
 
     <section class="secao" id="sobre">
       <div class="c sobre">
-        <div class="revela">
+        <figure class="sobre__foto revela">
+          <img src="/assets/img/sobre/gustavo.webp" width="640" height="800" alt="Gustavo Martins, desenvolvedor de software" loading="lazy">
+        </figure>
+        <div class="sobre__corpo revela">
           <p class="rotulo">Quem faz</p>
-          <h2 class="cabeca__titulo">Desenvolvedor que conhece <em>o balcão</em>.</h2>
-          <p class="sobre__texto">Sou analista de sistemas formado em Sistemas de Informação pelo IFTO e pós-graduado em Análise e Projeto de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar.</p>
-          <p class="sobre__texto">Também sou gerente administrativo de uma loja agropecuária, onde criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <h2 class="cabeca__titulo">Gustavo Martins</h2>
+          <p class="sobre__cargo">Analista de sistemas · Porto Nacional/TO</p>
+          <p class="sobre__texto">Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar. Como gerente administrativo de uma loja agropecuária, criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <div class="sobre__colunas">
+            <div>
+              <h3 class="sobre__titulo">Trajetória</h3>
+              <ol class="linha">
+                <li><span>2020 — hoje</span><strong>Desenvolvedor freelancer</strong>Sites, landing pages e sistemas para clientes</li>
+                <li><span>Hoje</span><strong>Gerente administrativo · Porto Rural</strong>Criei e mantenho o sistema da loja</li>
+                <li><span>2025</span><strong>DevOps Engineer · DIX Digital</strong>CI/CD, AWS e containers Docker</li>
+                <li><span>2022 — 2025</span><strong>Estágios no IFTO</strong>Desenvolvimento full stack e infraestrutura</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="sobre__titulo">Formação</h3>
+              <ol class="linha">
+                <li><span>2025 — 2026</span><strong>Pós em Análise e Projeto de Software</strong></li>
+                <li><span>2021 — 2024</span><strong>Bacharel em Sistemas de Informação</strong>IFTO · Porto Nacional</li>
+                <li><span>2018 — 2020</span><strong>Técnico em Informática para Internet</strong>IFTO · Porto Nacional</li>
+              </ol>
+            </div>
+          </div>
           <p class="sobre__links"><a href="https://www.linkedin.com/in/gustavomartinsc" target="_blank" rel="noopener">LinkedIn <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="https://github.com/gusmcardoso" target="_blank" rel="noopener">GitHub <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
         </div>
-        <ul class="fatos revela">
-          <li><span>Formação</span>Bacharel em Sistemas de Informação (IFTO) e pós em Análise e Projeto de Software</li>
-          <li><span>Experiência</span>Freelancer desde 2020, DevOps na DIX Digital e estágios de desenvolvimento no IFTO</li>
-          <li><span>Onde</span>Porto Nacional, Tocantins · atendo todo o Brasil</li>
-          <li><span>Ferramentas</span>TypeScript, React, Node.js, PHP, WordPress, Docker e Linux</li>
-        </ul>
       </div>
     </section>
 
@@ -292,7 +310,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261127b" defer></script>
+  <script src="/assets/js/main.js?v=20261127c" defer></script>
   <!-- Vercel Web Analytics (sem cookies). Só existe no deploy da Vercel; fora dela dá 404, sem efeito na página. -->
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

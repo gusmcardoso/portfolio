@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261127b'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261127c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
@@ -292,13 +292,34 @@ def head(titulo, descricao, caminho):
 '''
 
 
+def grupo_menu(id_, rotulo, itens, rodape=None):
+    """Um grupo do menu: botão que abre um painel com itens (nome à esquerda, detalhe à direita)."""
+    def item(nome, meta, href):
+        detalhe = f'<span class="menu__meta">{e(meta)}</span>' if meta else ''
+        return f'<li><a href="{href}"><span class="menu__nome">{e(nome)}</span>{detalhe}</a></li>'
+
+    lis = ''.join(item(*i) for i in itens)
+    pe = (f'<a class="menu__rodape" href="{rodape[1]}">{e(rodape[0])} {ic("seta", "ic ic--p")}</a>' if rodape else '')
+    return f'''<li class="nav__item">
+            <button type="button" class="nav__link nav__grupo" aria-expanded="false" aria-controls="menu-{id_}">{rotulo} {ic('baixo', 'ic ic--p')}</button>
+            <div class="menu" id="menu-{id_}"><ul>{lis}</ul>{pe}</div>
+          </li>'''
+
+
 def header():
-    itens_serv = ''.join(
-        f'<li><a href="/servicos/{s["slug"]}/">{ic(s["icone"])}<span><strong>{e(s["nome"])}</strong><small>a partir de R$ {s["preco"]}</small></span></a></li>'
-        for s in SERVICOS)
-    itens_proj = ''.join(
-        f'<li><a href="/projetos/{p["slug"]}/"><span><strong>{e(p["nome"])}</strong><small>{e(p["tag"].split(" · ")[0])}</small></span></a></li>'
-        for p in PROJETOS)
+    servicos = grupo_menu('servicos', 'Serviços',
+                          [(s['nome'], f'a partir de R$ {s["preco"]}', f'/servicos/{s["slug"]}/') for s in SERVICOS],
+                          ('Garantia de 90 dias + monitoramento', '/garantia/'))
+    projetos = grupo_menu('projetos', 'Projetos',
+                          [(p['nome'], p['tag'].split(' · ')[0], f'/projetos/{p["slug"]}/') for p in PROJETOS],
+                          ('Ver todos os projetos', '/#projetos'))
+    trabalho = grupo_menu('trabalho', 'Como trabalho', [
+        ('Como funciona', '', '/#como-trabalho'),
+        ('Garantia de 90 dias', '', '/garantia/'),
+        ('Manutenção mensal', f'R$ {MANUTENCAO["preco"]}/mês', '/garantia/#manutencao'),
+        ('Dúvidas frequentes', '', '/duvidas/'),
+        ('Quem faz', '', '/#sobre'),
+    ])
     return f'''  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo" id="topo">
     <div class="c topo__in">
@@ -307,17 +328,10 @@ def header():
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
         <ul class="nav__lista">
-          <li class="nav__item tem-sub">
-            <a href="/#servicos" class="nav__link">Serviços {ic('baixo', 'ic ic--p')}</a>
-            <ul class="sub">{itens_serv}<li class="sub__extra"><a href="/garantia/#manutencao">Manutenção mensal · a partir de R$ {MANUTENCAO["preco"]}/mês</a></li></ul>
-          </li>
-          <li class="nav__item tem-sub">
-            <a href="/#projetos" class="nav__link">Projetos {ic('baixo', 'ic ic--p')}</a>
-            <ul class="sub">{itens_proj}</ul>
-          </li>
-          <li class="nav__item"><a href="/#como-trabalho" class="nav__link">Como trabalho</a></li>
-          <li class="nav__item"><a href="/garantia/" class="nav__link">Garantia</a></li>
-          <li class="nav__item"><a href="/duvidas/" class="nav__link">Dúvidas</a></li>
+          {servicos}
+          {projetos}
+          {trabalho}
+          <li class="nav__item"><a href="/#sobre" class="nav__link">Quem faz</a></li>
         </ul>
         <a class="btn btn--p btn--pq" href="{wa('Olá Gustavo, vi seu site e gostaria de um orçamento.')}" target="_blank" rel="noopener">Pedir orçamento</a>
       </nav>
@@ -547,19 +561,35 @@ def pagina_inicio():
 
     <section class="secao" id="sobre">
       <div class="c sobre">
-        <div class="revela">
+        <figure class="sobre__foto revela">
+          <img src="/assets/img/sobre/gustavo.webp" width="640" height="800" alt="Gustavo Martins, desenvolvedor de software" loading="lazy">
+        </figure>
+        <div class="sobre__corpo revela">
           <p class="rotulo">Quem faz</p>
-          <h2 class="cabeca__titulo">Desenvolvedor que conhece <em>o balcão</em>.</h2>
-          <p class="sobre__texto">Sou analista de sistemas formado em Sistemas de Informação pelo IFTO e pós-graduado em Análise e Projeto de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar.</p>
-          <p class="sobre__texto">Também sou gerente administrativo de uma loja agropecuária, onde criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <h2 class="cabeca__titulo">Gustavo Martins</h2>
+          <p class="sobre__cargo">Analista de sistemas · Porto Nacional/TO</p>
+          <p class="sobre__texto">Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar. Como gerente administrativo de uma loja agropecuária, criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <div class="sobre__colunas">
+            <div>
+              <h3 class="sobre__titulo">Trajetória</h3>
+              <ol class="linha">
+                <li><span>2020 — hoje</span><strong>Desenvolvedor freelancer</strong>Sites, landing pages e sistemas para clientes</li>
+                <li><span>Hoje</span><strong>Gerente administrativo · Porto Rural</strong>Criei e mantenho o sistema da loja</li>
+                <li><span>2025</span><strong>DevOps Engineer · DIX Digital</strong>CI/CD, AWS e containers Docker</li>
+                <li><span>2022 — 2025</span><strong>Estágios no IFTO</strong>Desenvolvimento full stack e infraestrutura</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="sobre__titulo">Formação</h3>
+              <ol class="linha">
+                <li><span>2025 — 2026</span><strong>Pós em Análise e Projeto de Software</strong></li>
+                <li><span>2021 — 2024</span><strong>Bacharel em Sistemas de Informação</strong>IFTO · Porto Nacional</li>
+                <li><span>2018 — 2020</span><strong>Técnico em Informática para Internet</strong>IFTO · Porto Nacional</li>
+              </ol>
+            </div>
+          </div>
           <p class="sobre__links"><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {ic('externo', 'ic ic--p')}</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub {ic('externo', 'ic ic--p')}</a></p>
         </div>
-        <ul class="fatos revela">
-          <li><span>Formação</span>Bacharel em Sistemas de Informação (IFTO) e pós em Análise e Projeto de Software</li>
-          <li><span>Experiência</span>Freelancer desde 2020, DevOps na DIX Digital e estágios de desenvolvimento no IFTO</li>
-          <li><span>Onde</span>Porto Nacional, Tocantins · atendo todo o Brasil</li>
-          <li><span>Ferramentas</span>TypeScript, React, Node.js, PHP, WordPress, Docker e Linux</li>
-        </ul>
       </div>
     </section>
 

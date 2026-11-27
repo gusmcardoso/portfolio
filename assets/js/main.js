@@ -20,6 +20,39 @@
     window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) abrir(false); });
   }
 
+  /* Grupos do menu (Serviços, Projetos, Como trabalho) ---------------------- */
+  // Abre por clique (e ao passar o mouse, em computador); um grupo aberto por vez;
+  // fecha ao clicar fora, com Esc ou ao escolher um item.
+  const grupos = [...document.querySelectorAll('.nav__grupo')];
+  const temMouse = window.matchMedia('(hover: hover) and (min-width: 961px)');
+  const fecharGrupos = (exceto) => grupos.forEach((g) => { if (g !== exceto) g.setAttribute('aria-expanded', 'false'); });
+  grupos.forEach((g) => {
+    const item = g.parentElement;
+    let timer;
+    g.addEventListener('click', () => {
+      const aberto = g.getAttribute('aria-expanded') === 'true';
+      fecharGrupos(g);
+      g.setAttribute('aria-expanded', String(!aberto));
+    });
+    item.addEventListener('mouseenter', () => {
+      if (!temMouse.matches) return;
+      clearTimeout(timer);
+      fecharGrupos(g);
+      g.setAttribute('aria-expanded', 'true');
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!temMouse.matches) return;
+      timer = setTimeout(() => g.setAttribute('aria-expanded', 'false'), 180);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav__item')) fecharGrupos(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const aberto = grupos.find((g) => g.getAttribute('aria-expanded') === 'true');
+    if (aberto) { fecharGrupos(); aberto.focus(); }
+  });
+  document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => fecharGrupos()));
+
   /* Topo com borda depois de rolar ----------------------------------------- */
   const rolar = () => topo && topo.classList.toggle('rolou', window.scrollY > 8);
   rolar();
@@ -27,12 +60,13 @@
 
   /* Link ativo do menu: a página atual ---------------------------------------- */
   const caminho = location.pathname.replace(/index\.html$/, '');
-  document.querySelectorAll('.nav__link').forEach((a) => {
+  document.querySelectorAll('a.nav__link').forEach((a) => {
     const href = a.getAttribute('href');
     if (href !== '/' && !href.startsWith('/#') && caminho.startsWith(href)) a.classList.add('ativo');
   });
-  if (caminho.startsWith('/servicos/')) document.querySelector('.nav__link[href="/#servicos"]')?.classList.add('ativo');
-  if (caminho.startsWith('/projetos/')) document.querySelector('.nav__link[href="/#projetos"]')?.classList.add('ativo');
+  if (caminho.startsWith('/servicos/')) document.querySelector('[aria-controls="menu-servicos"]')?.classList.add('ativo');
+  if (caminho.startsWith('/projetos/')) document.querySelector('[aria-controls="menu-projetos"]')?.classList.add('ativo');
+  if (caminho.startsWith('/garantia/') || caminho.startsWith('/duvidas/')) document.querySelector('[aria-controls="menu-trabalho"]')?.classList.add('ativo');
 
   /* Entrada suave ao rolar --------------------------------------------------- */
   const itens = document.querySelectorAll('.revela');
