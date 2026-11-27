@@ -5,880 +5,295 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.remove('no-js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gustavo Martins — Sites, lojas virtuais e sistemas sob medida</title>
-  <meta name="description"
-    content="Sites que trazem clientes, lojas virtuais e sistemas sob medida, com preço fechado e monitoramento 24h. Gustavo Martins, desenvolvedor de software em Porto Nacional/TO, atende todo o Brasil.">
+  <title>Gustavo Martins — Sites, landing pages e sistemas sob medida</title>
+  <meta name="description" content="Sites que trazem clientes, landing pages e sistemas sob medida, com preço fechado, 90 dias de garantia e monitoramento 24h. Porto Nacional/TO, para todo o Brasil.">
   <meta name="author" content="Gustavo Martins">
-  <meta name="theme-color" content="#0A0B08">
-
-  <!-- Open Graph (prévia ao compartilhar o link no WhatsApp/LinkedIn) -->
+  <meta name="theme-color" content="#0B0C0A">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gustavo Martins — Sites, lojas e sistemas sob medida">
-  <meta property="og:description" content="Landing pages, sites, lojas virtuais e sistemas com preço fechado e monitoramento 24h. Atendo todo o Brasil.">
+  <meta property="og:title" content="Gustavo Martins — Sites, landing pages e sistemas sob medida">
+  <meta property="og:description" content="Sites que trazem clientes, landing pages e sistemas sob medida, com preço fechado, 90 dias de garantia e monitoramento 24h. Porto Nacional/TO, para todo o Brasil.">
   <meta property="og:locale" content="pt_BR">
-  <!-- WhatsApp/LinkedIn exigem URL absoluta: troque pelo domínio final, ex.: https://seudominio.com.br/assets/img/og-cover.png -->
-  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta property="og:image" content="/assets/img/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo {gm} — Gustavo Martins">
-
-  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261127">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261127b">
 </head>
 
-<body>
-
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#topo" class="brand" aria-label="Gustavo Martins — início">
-        <img src="assets/img/logo/simbolo-escuro.svg" width="213" height="127" alt="">
+<body data-pagina="inicio">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo">
+    <div class="c topo__in">
+      <a class="marca" href="/" aria-label="Gustavo Martins — início">
+        <img src="/assets/img/logo/simbolo-escuro.svg" width="213" height="127" alt="">
       </a>
-
-      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
-        <a href="#servicos">Serviços</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#perguntas">Perguntas</a>
-        <a href="#contato" class="nav-cta">Orçamento</a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li class="nav__item tem-sub">
+            <a href="/#servicos" class="nav__link">Serviços <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <ul class="sub"><li><a href="/servicos/landing-page/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg><span><strong>Landing page</strong><small>a partir de R$ 900</small></span></a></li><li><a href="/servicos/site-institucional/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9l8 3v9M8 8h.01M8 12h.01M8 16h.01M16 15h.01M16 18h.01M2 21h20"/></svg><span><strong>Site institucional</strong><small>a partir de R$ 1.800</small></span></a></li><li><a href="/servicos/sistema-sob-medida/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span><strong>Sistema sob medida</strong><small>a partir de R$ 5.000</small></span></a></li><li class="sub__extra"><a href="/garantia/#manutencao">Manutenção mensal · a partir de R$ 99/mês</a></li></ul>
+          </li>
+          <li class="nav__item tem-sub">
+            <a href="/#projetos" class="nav__link">Projetos <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <ul class="sub"><li><a href="/projetos/rodokarlla/"><span><strong>RODOKARLLA</strong><small>Site institucional</small></span></a></li><li><a href="/projetos/porto-rural/"><span><strong>Porto Rural</strong><small>Sistema sob medida</small></span></a></li><li><a href="/projetos/uivo/"><span><strong>Uivo</strong><small>Produto próprio</small></span></a></li></ul>
+          </li>
+          <li class="nav__item"><a href="/#como-trabalho" class="nav__link">Como trabalho</a></li>
+          <li class="nav__item"><a href="/garantia/" class="nav__link">Garantia</a></li>
+          <li class="nav__item"><a href="/duvidas/" class="nav__link">Dúvidas</a></li>
+        </ul>
+        <a class="btn btn--p btn--pq" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
       </nav>
-
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"
-        aria-controls="navLinks">
-        <span></span><span></span>
+      <button type="button" class="nav-botao" id="navBotao" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <svg class="ic ic--abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic ic--fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
   </header>
 
-  <main id="topo">
+  <main id="conteudo">
 
-    <!-- ═══════════════ HERO ═══════════════ -->
-    <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="hero-kicker">Sites · Lojas virtuais · Sistemas sob medida</p>
-          <h1 class="hero-title">Seu negócio no ar, <em>vendendo</em> e sem dor de cabeça.</h1>
-
-          <p class="hero-role">
-            Eu sou o <strong>Gustavo Martins</strong>, desenvolvedor de software. Crio sites que trazem clientes,
-            lojas que vendem sozinhas e sistemas que organizam a sua operação, e cuido para que tudo continue
-            funcionando depois da entrega.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
-              target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3Z" />
-              </svg>
-              Pedir orçamento
-            </a>
-            <a class="btn btn-ghost" href="#servicos">
-              Ver serviços e preços
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
+    <section class="capa">
+      <div class="c capa__grade">
+        <div class="capa__texto">
+          <p class="selo-agenda"><i></i> Agenda aberta para novos projetos</p>
+          <h1 class="capa__titulo">Sites e sistemas que fazem o seu negócio <em>vender mais</em>.</h1>
+          <p class="capa__lead">Eu sou o Gustavo. Crio sites, landing pages e sistemas sob medida, com preço fechado, e deixo tudo monitorado depois da entrega.</p>
+          <div class="acoes">
+            <a class="btn btn--p" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3Z" fill="currentColor" stroke="none"/></svg> Pedir orçamento</a>
+            <a class="btn btn--l" href="#servicos">Ver planos e preços</a>
           </div>
-
-          <ul class="hero-trust">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Proposta com preço fechado</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Contato direto com quem desenvolve</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Site monitorado 24h</li>
-          </ul>
+          <ul class="capa__fatos"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Preço fechado antes de começar</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Tudo no seu nome</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>90 dias de garantia</span></li></ul>
         </div>
-
-        <!-- Vitrine: um trabalho real no ar, numa moldura de navegador -->
-        <a class="hero-showcase reveal" href="#projetos" aria-label="Ver projetos entregues">
-          <div class="browser">
-            <div class="browser-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <p>rodokarlla.com.br</p>
-            </div>
-            <img src="assets/img/projetos/rodokarlla/01-inicio.webp" width="1600" height="1000"
-              alt="Site da transportadora RODOKARLLA, feito por Gustavo Martins" fetchpriority="high">
-          </div>
-          <div class="browser browser-back" aria-hidden="true">
-            <img src="assets/img/projetos/porto-rural/05-pdv.webp" width="1600" height="1000" alt="" loading="lazy">
-          </div>
-          <span class="showcase-badge"><i></i> No ar e monitorado</span>
+        <a class="vitrine" href="/projetos/rodokarlla/" aria-label="Ver o case da RODOKARLLA">
+          <span class="navegador"><span class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>rodokarlla.com.br</span></span>
+            <img src="/assets/img/projetos/rodokarlla-v2/01-inicio.webp" width="1600" height="1000" alt="Site da RODOKARLLA, feito por Gustavo Martins" fetchpriority="high"></span>
+          <span class="celular-moldura" aria-hidden="true"><img src="/assets/img/projetos/rodokarlla-v2/celular.webp" width="390" height="844" alt=""></span>
+          <span class="vitrine__selo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span><strong>Site no ar</strong>monitorado pelo Uivo</span></span>
         </a>
       </div>
     </section>
 
-    <!-- ═══════════════ PROVA ═══════════════ -->
-    <section class="proof" aria-label="Números">
-      <div class="container">
-        <ul class="proof-list reveal">
-          <li><strong class="plus" data-count="6">0</strong><span>anos criando para a web</span></li>
-          <li><strong class="plus" data-count="470">0</strong><span>produtos no sistema que criei, usado todo dia</span></li>
-          <li><strong>24h</strong><span>de monitoramento nos sites que entrego</span></li>
-          <li><strong>1:1</strong><span>você fala direto com quem desenvolve</span></li>
-        </ul>
+    <section class="secao" id="diferenciais">
+      <div class="c">
+        <header class="cabeca revela">
+          <p class="rotulo">Por que comigo</p>
+          <h2 class="cabeca__titulo">O que muda trabalhando <em>comigo</em>.</h2>
+
+        </header>
+        <ul class="difs"><li class="dif revela"><svg class="ic dif__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><h3>Você fala com quem faz</h3><p>Sem intermediário e sem telefone de central. Quem atende é quem escreve o código.</p></li><li class="dif revela"><svg class="ic dif__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><h3>Preço fechado no papel</h3><p>Proposta por escrito antes de começar, com prazo e o que está incluso.</p></li><li class="dif revela"><svg class="ic dif__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M17 6l2 2M15 8l2 2"/></svg><h3>Tudo no seu nome</h3><p>Domínio, hospedagem, código e acessos são seus. Você não fica preso a mim.</p></li><li class="dif revela"><svg class="ic dif__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 19 5"/></svg><h3>Eu continuo olhando</h3><p>90 dias de monitoramento 24h inclusos. Se cair, eu fico sabendo antes de você.</p></li></ul>
       </div>
     </section>
 
-    <!-- ═══════════════ SERVIÇOS E PREÇOS ═══════════════ -->
-    <!-- CONFIRMAR: valores, prazos e o que está incluso em cada serviço -->
-    <section id="servicos">
-      <div class="container">
-        <p class="section-label"><span>01</span> Serviços e preços</p>
-        <h2 class="section-title reveal">Escolha o ponto de partida. <em>O resto a gente ajusta.</em></h2>
+    <section class="secao secao--alt" id="para-quem">
+      <div class="c">
+        <header class="cabeca revela">
+          <p class="rotulo">Para quem é</p>
+          <h2 class="cabeca__titulo">Qual destes é o <em>seu caso</em>?</h2>
+          <p class="cabeca__texto">Cada negócio precisa de uma coisa. Escolha o que mais parece com o seu e veja o plano.</p>
+        </header>
+        <div class="perfis"><a class="perfil revela" href="/servicos/landing-page/"><svg class="ic perfil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l2-3h14l2 3v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/></svg><h3>Negócio local que quer ser encontrado</h3><p>Clínica, loja, oficina, profissional liberal: aparecer no Google e receber contato no WhatsApp.</p><span class="perfil__link">Landing page <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="perfil revela" href="/servicos/site-institucional/"><svg class="ic perfil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9l8 3v9M8 8h.01M8 12h.01M8 16h.01M16 15h.01M16 18h.01M2 21h20"/></svg><h3>Empresa que precisa passar seriedade</h3><p>Transportadora, indústria, escritório: mostrar a estrutura, as unidades e facilitar o contato.</p><span class="perfil__link">Site institucional <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="perfil revela" href="/servicos/sistema-sob-medida/"><svg class="ic perfil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><h3>Operação que vive de planilha e papel</h3><p>Estoque, vendas, agenda ou cobrança espalhados: um sistema que organiza a rotina.</p><span class="perfil__link">Sistema sob medida <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      </div>
+    </section>
 
-        <div class="pricing">
-          <article class="card price-card reveal">
-            <span class="card-tag">Para captar clientes</span>
-            <h3>Landing page</h3>
-            <p>Uma página feita para uma coisa só: fazer o visitante chamar você no WhatsApp.</p>
-            <p class="price"><small>a partir de</small> <strong>R$&nbsp;900</strong></p>
-            <p class="price-prazo">Prazo: 1 a 2 semanas</p>
-            <ul class="price-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Design sob medida, pensado primeiro para o celular</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Botão de WhatsApp e formulário de contato</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Aparece bem no Google e no link do WhatsApp</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Domínio, HTTPS e publicação inclusos</li>
-            </ul>
-            <a class="btn btn-ghost price-cta" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener">
-              Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
+    <section class="secao" id="servicos">
+      <div class="c">
+        <header class="cabeca revela">
+          <p class="rotulo">Serviços e preços</p>
+          <h2 class="cabeca__titulo">Escolha o ponto de partida. <em>O resto a gente ajusta.</em></h2>
+          <p class="cabeca__texto">Valores de referência. O preço final vem numa proposta por escrito, depois de entender o seu projeto.</p>
+        </header>
+        <div class="planos">
+          <article class="plano revela">
+            <div class="plano__topo"><svg class="ic plano__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg><span class="plano__tag">Para captar clientes</span></div>
+            <h3 class="plano__nome">Landing page</h3>
+            <p class="plano__resumo">Uma página feita para uma coisa só: fazer o visitante chamar você no WhatsApp.</p>
+            <p class="preco"><small>a partir de</small> <strong>R$ 900</strong></p>
+            <p class="plano__prazo"><svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Prazo: 1 a 2 semanas</p>
+            <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Design sob medida, pensado primeiro para o celular</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Textos organizados para levar ao contato</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Botão de WhatsApp com mensagem pronta e formulário</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>SEO básico e prévia bonita ao compartilhar o link</span></li></ul>
+            <details class="plano__mais">
+              <summary>Saiba mais <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <p><strong>Para quem é:</strong> Profissionais e negócios locais que precisam aparecer bem no Google e no link da bio.</p>
+              <p>Não é para quem precisa de várias páginas, blog ou área de clientes. Nesse caso, o site institucional ou um sistema resolve melhor.</p>
+            </details>
+            <div class="plano__acoes">
+              <a class="btn btn--p" href="/servicos/landing-page/">Ver plano <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--t" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20landing%20page." target="_blank" rel="noopener">Quero este</a>
+            </div>
           </article>
-          <article class="card price-card reveal">
-            <span class="card-tag">Para apresentar a empresa</span>
-            <h3>Site institucional</h3>
-            <p>Várias páginas para mostrar quem você é, o que faz e onde atende.</p>
-            <p class="price"><small>a partir de</small> <strong>R$&nbsp;1.800</strong></p>
-            <p class="price-prazo">Prazo: 2 a 3 semanas</p>
-            <ul class="price-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Até 6 páginas (início, sobre, serviços, contato…)</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Painel para você trocar textos e fotos</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Mapa, Google Meu Negócio e perguntas frequentes</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Velocidade e SEO cuidados desde o início</li>
-            </ul>
-            <a class="btn btn-ghost price-cta" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20institucional." target="_blank" rel="noopener">
-              Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
+          <article class="plano revela">
+            <div class="plano__topo"><svg class="ic plano__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9l8 3v9M8 8h.01M8 12h.01M8 16h.01M16 15h.01M16 18h.01M2 21h20"/></svg><span class="plano__tag">Para apresentar a empresa</span></div>
+            <h3 class="plano__nome">Site institucional</h3>
+            <p class="plano__resumo">Várias páginas para mostrar quem você é, o que faz e onde atende, com painel para editar.</p>
+            <p class="preco"><small>a partir de</small> <strong>R$ 1.800</strong></p>
+            <p class="plano__prazo"><svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Prazo: 2 a 3 semanas</p>
+            <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Até 6 páginas (início, quem somos, serviços, contato, dúvidas…)</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Painel para editar textos, fotos e contatos</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Mapa e unidades, botão de WhatsApp e telefone</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>SEO com dados da empresa para o Google</span></li></ul>
+            <details class="plano__mais">
+              <summary>Saiba mais <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <p><strong>Para quem é:</strong> Empresas que precisam passar confiança para clientes e parceiros.</p>
+              <p>Se o objetivo é só gerar contatos de um serviço, a landing page é mais barata e converte melhor. Se precisa de login e regras de negócio, é sistema.</p>
+            </details>
+            <div class="plano__acoes">
+              <a class="btn btn--p" href="/servicos/site-institucional/">Ver plano <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--t" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site%20institucional." target="_blank" rel="noopener">Quero este</a>
+            </div>
           </article>
-          <article class="card price-card reveal">
-            <span class="card-tag">Para vender online</span>
-            <h3>Loja virtual</h3>
-            <p>Catálogo, carrinho e pagamento, com a sua marca e sem mensalidade de plataforma.</p>
-            <p class="price"><small>a partir de</small> <strong>R$&nbsp;3.500</strong></p>
-            <p class="price-prazo">Prazo: 3 a 5 semanas</p>
-            <ul class="price-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Produtos com fotos, tamanhos e variações</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Pix e cartão, com confirmação automática</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Frete por CEP e painel de pedidos</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Integração com o seu ERP (Bling e outros) quando houver</li>
-            </ul>
-            <a class="btn btn-ghost price-cta" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20loja%20virtual." target="_blank" rel="noopener">
-              Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
-          </article>
-          <article class="card price-card reveal">
-            <span class="card-tag">Para organizar a operação</span>
-            <h3>Sistema sob medida</h3>
-            <p>Estoque, vendas, agenda ou o que o seu negócio precisar, do jeito que ele funciona.</p>
-            <p class="price"><small>a partir de</small> <strong>R$&nbsp;5.000</strong></p>
-            <p class="price-prazo">Prazo: conforme o escopo</p>
-            <ul class="price-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Controle de estoque, vendas, caixa ou agenda</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Integração com WhatsApp, Pix e NF-e</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Acesso por usuário, de qualquer lugar</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>Se um sistema pronto resolver melhor, eu digo</li>
-            </ul>
-            <a class="btn btn-ghost price-cta" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20sistema%20sob%20medida." target="_blank" rel="noopener">
-              Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
+          <article class="plano revela">
+            <div class="plano__topo"><svg class="ic plano__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="plano__tag">Para organizar a operação</span></div>
+            <h3 class="plano__nome">Sistema sob medida</h3>
+            <p class="plano__resumo">Estoque, vendas, agenda ou o que o seu negócio precisar, do jeito que ele funciona.</p>
+            <p class="preco"><small>a partir de</small> <strong>R$ 5.000</strong></p>
+            <p class="plano__prazo"><svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Prazo: conforme o escopo</p>
+            <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Levantamento da rotina e desenho das telas antes do código</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Acesso por usuário e níveis de permissão</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Painel com os números que importam para você</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Integrações (WhatsApp, Pix, NF-e, planilhas, ERP)</span></li></ul>
+            <details class="plano__mais">
+              <summary>Saiba mais <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <p><strong>Para quem é:</strong> Operações que vivem de planilha, papel e grupo de WhatsApp.</p>
+              <p>Se um sistema pronto (como um ERP de mercado) resolve, eu digo. Às vezes o melhor caminho é integrar, não construir do zero.</p>
+            </details>
+            <div class="plano__acoes">
+              <a class="btn btn--p" href="/servicos/sistema-sob-medida/">Ver plano <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--t" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20sistema%20sob%20medida." target="_blank" rel="noopener">Quero este</a>
+            </div>
           </article>
         </div>
-
-        <div class="card plan reveal">
+        <div class="manut revela">
           <div>
-            <span class="card-tag">Depois da entrega</span>
-            <h3>Manutenção e monitoramento</h3>
-            <p>Hospedagem, backups, atualizações, pequenos ajustes e monitoramento 24h: se o site cair, eu fico
-              sabendo na hora, antes do seu cliente.</p>
+            <p class="rotulo">Depois dos 90 dias</p>
+            <h3>Manutenção e monitoramento mensal</h3>
+            <p>Hospedagem, backups, atualizações, pequenos ajustes e monitoramento 24h. Opcional, sem fidelidade.</p>
           </div>
-          <p class="price"><small>a partir de</small> <strong>R$&nbsp;99</strong><small>/mês</small></p>
-        </div>
-
-        <p class="pricing-note reveal">Valores de referência. O preço final vem numa proposta por escrito, depois de
-          entender o seu projeto.</p>
-      </div>
-    </section>
-
-    <!-- ═══════════════ PROJETOS ═══════════════ -->
-    <section id="projetos">
-      <div class="container">
-        <p class="section-label"><span>02</span> Projetos</p>
-        <h2 class="section-title reveal">Trabalho de verdade, <em>no ar</em>.</h2>
-
-        <!-- Cada <article> abre o modal com o <template id="projeto-NOME">. -->
-        <div class="projects">
-          <article class="card project featured reveal" data-projeto="rodokarlla">
-            <button type="button" class="project-shot" data-abrir="rodokarlla"
-              aria-label="Ver telas do site da RODOKARLLA">
-              <img src="assets/img/projetos/rodokarlla/01-inicio.webp" data-capa="assets/img/projetos/rodokarlla/capa.webp" width="1600" height="1000"
-                alt="Capa do site da RODOKARLLA com vídeo de caminhão" loading="lazy">
-              <span class="project-shot-hint">11 telas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            </button>
-            <div class="project-body">
-              <span class="card-tag">Site institucional · Transportadora</span>
-              <h3>RODOKARLLA: um site com cara de estrada</h3>
-              <p>Uma transportadora do agro com unidades em três estados precisava passar seriedade e levar o
-                cliente direto ao atendimento 24h. Entreguei um site com capa em vídeo, mapa das unidades e
-                WhatsApp sempre à mão, que a própria empresa atualiza pelo painel.</p>
-              <div class="project-links">
-                <button type="button" class="link-btn" data-abrir="rodokarlla">Ver o projeto →</button>
-                <a href="https://rodokarlla.com.br" target="_blank" rel="noopener">Visitar o site ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project featured reverse reveal" data-projeto="porto-rural">
-            <button type="button" class="project-shot" data-abrir="porto-rural"
-              aria-label="Ver telas do sistema da Porto Rural">
-              <img src="assets/img/projetos/porto-rural/01-dashboard.webp" data-capa="assets/img/projetos/porto-rural/capa.webp" width="1600" height="1000"
-                alt="Painel do sistema de gestão da Porto Rural Agropecuária" loading="lazy">
-              <span class="project-shot-hint">10 telas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            </button>
-            <div class="project-body">
-              <span class="card-tag">Sistema sob medida · Agropecuária</span>
-              <h3>Porto Rural: estoque, balcão e caixa num lugar só</h3>
-              <p>Uma loja agropecuária com mais de 470 produtos controlava tudo no papel e na memória. O sistema
-                dá entrada no estoque pela nota do fornecedor, agiliza a venda no balcão e fecha o caixa por forma
-                de pagamento. Está em uso todos os dias.</p>
-              <div class="project-links">
-                <button type="button" class="link-btn" data-abrir="porto-rural">Ver o projeto →</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project featured reveal" data-projeto="arena">
-            <button type="button" class="project-shot" data-abrir="arena"
-              aria-label="Ver telas do sistema para arenas de beach tennis">
-              <img src="assets/img/projetos/arena/01-visao-geral.webp" data-capa="assets/img/projetos/arena/capa.webp" width="1600" height="1000"
-                alt="Painel do sistema de gestão para arenas de beach tennis" loading="lazy">
-              <span class="project-shot-hint">9 telas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            </button>
-            <div class="project-body">
-              <span class="card-tag">Automação · Arena esportiva</span>
-              <h3>Arena de beach tennis: do grupo do WhatsApp à porta</h3>
-              <p>A lista do day use era feita à mão e a cobrança, um por um. Agora um bot monta a lista no grupo e
-                manda o Pix no privado, a equipe acompanha tudo num painel e, na entrada, um terminal com QR code
-                libera quem pagou.</p>
-              <div class="project-links">
-                <button type="button" class="link-btn" data-abrir="arena">Ver o projeto →</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project featured reverse reveal" data-projeto="uivo">
-            <button type="button" class="project-shot" data-abrir="uivo"
-              aria-label="Ver telas do Uivo, monitor de sites">
-              <img src="assets/img/projetos/uivo/capa.webp" width="1600" height="1000"
-                alt="Painel do Uivo com a situação de cada site monitorado" loading="lazy">
-              <span class="project-shot-hint">6 telas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            </button>
-            <div class="project-body">
-              <span class="card-tag">Produto próprio · Open source</span>
-              <h3>Uivo: o vigia dos sites que eu entrego</h3>
-              <p>Criei o meu próprio monitor para não depender do cliente avisar que o site caiu. Ele confere cada
-                site a cada minuto, vigia o certificado de segurança e o domínio, mede a velocidade e gera um
-                relatório mensal. O código é aberto no GitHub.</p>
-              <div class="project-links">
-                <button type="button" class="link-btn" data-abrir="uivo">Ver o projeto →</button>
-                <a href="https://github.com/gusmcardoso/uivo" target="_blank" rel="noopener">Código ↗</a>
-              </div>
-            </div>
-          </article>
+          <div class="manut__lado">
+            <p class="preco"><small>a partir de</small> <strong>R$ 99</strong><small>/mês</small></p>
+            <a class="btn btn--l btn--pq" href="/garantia/#manutencao">Ver detalhes <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ COMO FUNCIONA ═══════════════ -->
-    <section id="como-funciona">
-      <div class="container">
-        <p class="section-label"><span>03</span> Como funciona</p>
-        <h2 class="section-title reveal">Do primeiro oi ao <em>site no ar</em>.</h2>
+    <section class="secao secao--alt" id="projetos">
+      <div class="c">
+        <header class="cabeca revela">
+          <p class="rotulo">Projetos</p>
+          <h2 class="cabeca__titulo">Não é só portfólio. <em>São projetos no ar.</em></h2>
 
-        <ol class="steps">
-          <li class="card step reveal">
-            <span class="step-n">01</span>
-            <h3>Conversa</h3>
-            <p>Pelo WhatsApp ou numa chamada, você me conta o negócio e o objetivo. Sem custo e sem compromisso.</p>
-          </li>
-          <li class="card step reveal">
-            <span class="step-n">02</span>
-            <h3>Proposta</h3>
-            <p>Em até 2 dias úteis, você recebe por escrito o preço fechado, o prazo e tudo o que está incluso.</p>
-          </li>
-          <li class="card step reveal">
-            <span class="step-n">03</span>
-            <h3>Desenvolvimento</h3>
-            <p>Você acompanha por um link de prévia e pede ajustes antes de qualquer coisa ir para o ar.</p>
-          </li>
-          <li class="card step reveal">
-            <span class="step-n">04</span>
-            <h3>Entrega e suporte</h3>
-            <p>Publico, mostro como usar e deixo o site monitorado. Os primeiros 30 dias de ajustes são por minha
-              conta.</p>
-          </li>
-        </ol>
+        </header>
+        <div class="projetos">
+          <a class="projeto projeto--grande revela" href="/projetos/rodokarlla/">
+            <span class="projeto__img"><img src="/assets/img/projetos/rodokarlla-v2/01-inicio.webp" width="1600" height="1000" alt="Tela do projeto RODOKARLLA" loading="lazy"></span>
+            <span class="projeto__corpo">
+              <span class="projeto__tag">Site institucional · Transportadora do agro</span>
+              <span class="projeto__nome">RODOKARLLA</span>
+              <span class="projeto__resumo">Site novo para uma transportadora do agro: claro, direto e com o pedido de cotação a um toque.</span>
+              <span class="projeto__link">Ver case <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+          <a class="projeto revela" href="/projetos/porto-rural/">
+            <span class="projeto__img"><img src="/assets/img/projetos/porto-rural/01-dashboard.webp" width="1600" height="1000" alt="Tela do projeto Porto Rural" loading="lazy"></span>
+            <span class="projeto__corpo">
+              <span class="projeto__tag">Sistema sob medida · Agropecuária</span>
+              <span class="projeto__nome">Porto Rural</span>
+              <span class="projeto__resumo">Estoque, balcão e caixa num lugar só, para uma loja agropecuária com mais de 470 produtos.</span>
+              <span class="projeto__link">Ver case <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+          <a class="projeto revela" href="/projetos/uivo/">
+            <span class="projeto__img"><img src="/assets/img/projetos/uivo/capa.webp" width="1600" height="1000" alt="Tela do projeto Uivo" loading="lazy"></span>
+            <span class="projeto__corpo">
+              <span class="projeto__tag">Produto próprio · Open source</span>
+              <span class="projeto__nome">Uivo</span>
+              <span class="projeto__resumo">O monitor que vigia os sites que eu entrego: se cair, eu fico sabendo antes do cliente.</span>
+              <span class="projeto__link">Ver case <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════════ PERGUNTAS FREQUENTES ═══════════════ -->
-    <!-- CONFIRMAR: condições de pagamento, prazo da proposta e os 30 dias de ajustes -->
-    <section id="perguntas">
-      <div class="container faq-grid">
+    <section class="secao" id="como-trabalho">
+      <div class="c">
+        <header class="cabeca revela">
+          <p class="rotulo">Como trabalho</p>
+          <h2 class="cabeca__titulo">Do primeiro oi ao <em>site no ar</em>.</h2>
+
+        </header>
+        <ol class="passos"><li class="passo revela"><span class="passo__n">01</span><h3>Conversa</h3><p>Pelo WhatsApp ou numa chamada de 20 minutos, você me conta o negócio e o objetivo. Sem custo.</p></li><li class="passo revela"><span class="passo__n">02</span><h3>Proposta</h3><p>Em até 2 dias úteis: preço fechado, prazo e tudo o que está incluso, por escrito.</p></li><li class="passo revela"><span class="passo__n">03</span><h3>Desenvolvimento</h3><p>Você acompanha por um link de prévia e pede ajustes antes de ir para o ar.</p></li><li class="passo revela"><span class="passo__n">04</span><h3>Entrega e garantia</h3><p>Publico, mostro como usar e começam os 90 dias de correção e de monitoramento.</p></li></ol>
+        <p class="nota revela"><svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg> Todo projeto sai com 90 dias de correção sem custo e 90 dias de monitoramento 24h. <a href="/garantia/">Ver a garantia</a></p>
+      </div>
+    </section>
+
+    <section class="secao secao--alt" id="duvidas">
+      <div class="c duvidas-grade">
         <div>
-          <p class="section-label"><span>04</span> Perguntas frequentes</p>
-          <h2 class="section-title reveal">Antes de você <em>perguntar</em>.</h2>
-          <p class="faq-aside reveal">Ficou alguma dúvida? <a href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20projeto."
-              target="_blank" rel="noopener">Me chama no WhatsApp</a>.</p>
+          <header class="cabeca revela">
+          <p class="rotulo">Dúvidas</p>
+          <h2 class="cabeca__titulo">Antes de você <em>perguntar</em>.</h2>
+
+        </header>
+          <a class="btn btn--l revela" href="/duvidas/">Ver todas as dúvidas <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="faq reveal">
-          <details class="faq-item">
-            <summary>Quanto custa o meu projeto?</summary>
-            <p>Os valores acima são o ponto de partida. Depois de uma conversa rápida, você recebe uma proposta por escrito com preço fechado, prazo e tudo o que está incluso. Sem surpresa no meio do caminho.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como é o pagamento?</summary>
-            <p>50% na aprovação da proposta e 50% na entrega, por Pix ou boleto. Projetos maiores podem ser divididos em etapas.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Domínio e hospedagem estão inclusos?</summary>
-            <p>A configuração, sim: eu registro, aponto e publico tudo. O domínio .com.br custa cerca de R$ 40 por ano no Registro.br e fica no seu nome. O site é seu, não fica preso a mim.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Vou conseguir mudar textos e fotos depois?</summary>
-            <p>Sim. Quando faz sentido, o site vem com um painel simples para você editar. Se preferir não mexer, o plano de manutenção cobre os ajustes.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Você atende fora de Porto Nacional?</summary>
-            <p>Atendo o Brasil todo. A conversa é pelo WhatsApp ou por chamada de vídeo, e você acompanha o andamento por um link de prévia.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Já uso um sistema ou uma planilha. Preciso trocar tudo?</summary>
-            <p>Não. Primeiro eu vejo o que você já tem: muitas vezes dá para integrar com o Bling, o Mercado Pago ou a sua planilha. Só construo do zero quando isso compensa para o seu bolso.</p>
-          </details>
-          <details class="faq-item">
-            <summary>E depois que o site estiver no ar?</summary>
-            <p>Você tem 30 dias de ajustes inclusos. Depois, pode contratar o plano de manutenção, com monitoramento 24h, backups, atualizações e pequenas alterações.</p>
-          </details>
-        </div>
+        <div class="revela"><div class="faq"><details class="faq__item" open><summary>Quanto vou investir?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Os valores &quot;a partir de&quot; estão em cada plano. Depois de uma conversa rápida, você recebe a proposta com preço fechado, prazo e o que está incluso. Sem surpresa no meio do caminho.</p></details><details class="faq__item"><summary>Em quanto tempo fica pronto?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Landing page: 1 a 2 semanas. Site institucional: 2 a 3 semanas. Sistema: por etapas, definido na proposta. O prazo começa quando os textos e acessos chegam.</p></details><details class="faq__item"><summary>O site fica no meu nome?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sim. Domínio, hospedagem, código e acessos ficam no seu nome. Se um dia quiser trocar de desenvolvedor, leva tudo.</p></details><details class="faq__item"><summary>E se der problema depois da entrega?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Por 90 dias, qualquer erro é corrigido sem custo e o site fica monitorado 24h. Veja os detalhes na página de garantia.</p></details></div></div>
       </div>
     </section>
 
-    <!-- ═══════════════ QUEM FAZ ═══════════════ -->
-    <section id="sobre">
-      <div class="container about-grid">
-        <div class="about-body reveal">
-          <p class="section-label"><span>05</span> Quem faz</p>
-          <h2 class="section-title">Desenvolvedor que conhece <em>o balcão</em>.</h2>
-          <p>
-            Sou analista de sistemas formado em Sistemas de Informação pelo IFTO e pós-graduado em Análise e Projeto
-            de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor,
-            segurança, backups e o deploy que coloca tudo no ar.
-          </p>
-          <p>
-            Também sou gerente administrativo de uma loja agropecuária, onde criei o sistema que a equipe usa todos
-            os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e
-            perder menos tempo.
-          </p>
-          <div class="about-links">
-            <a href="https://www.linkedin.com/in/gustavomartinsc" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://github.com/gusmcardoso" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
+    <section class="secao" id="sobre">
+      <div class="c sobre">
+        <div class="revela">
+          <p class="rotulo">Quem faz</p>
+          <h2 class="cabeca__titulo">Desenvolvedor que conhece <em>o balcão</em>.</h2>
+          <p class="sobre__texto">Sou analista de sistemas formado em Sistemas de Informação pelo IFTO e pós-graduado em Análise e Projeto de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar.</p>
+          <p class="sobre__texto">Também sou gerente administrativo de uma loja agropecuária, onde criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <p class="sobre__links"><a href="https://www.linkedin.com/in/gustavomartinsc" target="_blank" rel="noopener">LinkedIn <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="https://github.com/gusmcardoso" target="_blank" rel="noopener">GitHub <svg class="ic ic--p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
         </div>
-
-        <ul class="about-facts reveal">
+        <ul class="fatos revela">
           <li><span>Formação</span>Bacharel em Sistemas de Informação (IFTO) e pós em Análise e Projeto de Software</li>
           <li><span>Experiência</span>Freelancer desde 2020, DevOps na DIX Digital e estágios de desenvolvimento no IFTO</li>
           <li><span>Onde</span>Porto Nacional, Tocantins · atendo todo o Brasil</li>
-          <li><span>Ferramentas</span>TypeScript, React, Node.js, PHP/Laravel, WordPress, Docker e Linux</li>
+          <li><span>Ferramentas</span>TypeScript, React, Node.js, PHP, WordPress, Docker e Linux</li>
         </ul>
       </div>
     </section>
 
-    <!-- ═══════════════ CONTATO ═══════════════ -->
-    <section id="contato" class="contact">
-      <div class="container">
-        <div class="contact-box reveal">
-          <p class="section-label"><span>06</span> Contato</p>
-          <h2 class="contact-title">Tem um projeto em mente?<br><em>Vamos tirar do papel.</em></h2>
-          <p class="contact-text">Me conte o que você precisa. Respondo no mesmo dia pelo WhatsApp e mando a proposta em
-            até 2 dias úteis.</p>
-
-          <div class="contact-actions">
-            <!-- Botão principal: brilho passando + seta que "sai" e volta no hover (ver .btn-whats no CSS) -->
-            <a class="btn btn-primary btn-whats"
-              href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
-              target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp (abre em nova aba)">
-              <span>Pedir orçamento</span>
-              <span class="btn-whats__seta" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
-              </span>
-            </a>
-            <a class="btn btn-ghost" href="mailto:gustavo@rodokarlla.com.br?subject=Or%C3%A7amento%20pelo%20site">
-              gustavo@rodokarlla.com.br
-            </a>
-            <a class="btn btn-ghost" href="tel:+5563984049968">(63)&nbsp;98404&#8209;9968</a>
+    <section class="secao chamada" id="contato">
+      <div class="c">
+        <div class="chamada__caixa revela">
+          <h2 class="chamada__titulo">Tem um projeto em mente? <em>Vamos tirar do papel.</em></h2>
+          <p class="chamada__texto">Me conte o que você precisa. Respondo no mesmo dia pelo WhatsApp e mando a proposta em até 2 dias úteis.</p>
+          <div class="acoes">
+            <a class="btn btn--p" href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5ZM12 20a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3Z" fill="currentColor" stroke="none"/></svg> Conversar no WhatsApp</a>
+            <a class="btn btn--l" href="mailto:gustavo@rodokarlla.com.br?subject=Or%C3%A7amento%20pelo%20site"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> gustavo@rodokarlla.com.br</a>
           </div>
-
-          <p class="contact-status"><i></i> Agenda aberta para novos projetos · orçamento sem compromisso</p>
+          <p class="status"><i></i> Agenda aberta para novos projetos · orçamento sem compromisso</p>
         </div>
       </div>
     </section>
   </main>
 
-
-  <!-- ═══════════════ MODAL DE PROJETO ═══════════════ -->
-  <dialog class="modal" id="modalProjeto" aria-labelledby="modalTitulo">
-    <div class="modal-inner">
-      <div class="modal-media">
-        <div class="carousel" tabindex="0" aria-roledescription="carrossel" aria-label="Telas do projeto"></div>
-        <button type="button" class="carousel-btn prev" aria-label="Tela anterior"><svg viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="m15 18-6-6 6-6" />
-          </svg></button>
-        <button type="button" class="carousel-btn next" aria-label="Próxima tela"><svg viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg></button>
-        <div class="carousel-foot">
-          <p class="carousel-caption" aria-live="polite"></p>
-          <div class="carousel-dots" role="group" aria-label="Escolher tela"></div>
-        </div>
+  <footer class="rodape">
+    <div class="c rodape__grade">
+      <div class="rodape__marca">
+        <img src="/assets/img/logo/simbolo-escuro.svg" width="213" height="127" alt="{gm} Gustavo Martins" loading="lazy">
+        <p>Sites, landing pages e sistemas sob medida, com preço fechado e monitoramento depois da entrega. Porto Nacional/TO, para todo o Brasil.</p>
       </div>
-      <div class="modal-info" tabindex="-1"></div>
-      <button type="button" class="modal-close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg></button>
+      <div><h2 class="rodape__titulo">Serviços</h2><ul><li><a href="/servicos/landing-page/">Landing page</a></li><li><a href="/servicos/site-institucional/">Site institucional</a></li><li><a href="/servicos/sistema-sob-medida/">Sistema sob medida</a></li><li><a href="/garantia/#manutencao">Manutenção mensal</a></li></ul></div>
+      <div><h2 class="rodape__titulo">Projetos</h2><ul><li><a href="/projetos/rodokarlla/">RODOKARLLA</a></li><li><a href="/projetos/porto-rural/">Porto Rural</a></li><li><a href="/projetos/uivo/">Uivo</a></li></ul></div>
+      <div><h2 class="rodape__titulo">Contato</h2><ul>
+        <li><a href="https://wa.me/5563984049968?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+5563984049968">(63)&nbsp;98404&#8209;9968</a></li>
+        <li><a href="mailto:gustavo@rodokarlla.com.br">gustavo@rodokarlla.com.br</a></li>
+        <li><a href="https://www.linkedin.com/in/gustavomartinsc" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gusmcardoso" target="_blank" rel="noopener">GitHub</a></li>
+      </ul></div>
     </div>
-  </dialog>
-
-  <!-- Conteúdo do projeto da arena. Cada <figure> vira um slide; .modal-text vai para o painel lateral. -->
-  <template id="projeto-arena">
-    <figure><img src="assets/img/projetos/arena/01-visao-geral.webp" width="1600" height="1000"
-        alt="Visão geral do painel com entradas, faturamento e day uses do dia">
-      <figcaption>Visão geral: entradas, faturamento e day uses do dia</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/02-agenda-quadras.webp" width="1600" height="1000"
-        alt="Agenda das quadras por hora com aluguéis e quadras livres" loading="lazy">
-      <figcaption>Agenda das quadras: aluguéis e quadras livres para o day use</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/03-day-use.webp" width="1600" height="1000"
-        alt="Detalhe de um day use com ocupação e quadras livres no horário" loading="lazy">
-      <figcaption>Day use: ocupação, quadras livres no horário e inscritos</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/04-lista-espera.webp" width="1600" height="1000"
-        alt="Lista de inscritos com pagos, pendentes e lista de espera" loading="lazy">
-      <figcaption>Lista lotada: pagos, pendentes e lista de espera automática</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/05-acessos.webp" width="1600" height="1000"
-        alt="Registro de acessos liberados e negados com o motivo" loading="lazy">
-      <figcaption>Registro de acessos com o motivo de cada decisão</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/06-pessoas.webp" width="1600" height="1000"
-        alt="Cadastro de pessoas com planos ativos" loading="lazy">
-      <figcaption>Cadastro de pessoas e planos (CPF e telefone mascarados)</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/07-terminal.webp" width="1600" height="1000"
-        alt="Terminal de entrada aguardando leitura do QR code" loading="lazy">
-      <figcaption>Terminal de entrada: leitor de QR code ou CPF + PIN</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/08-terminal-liberado.webp" width="1600" height="1000"
-        alt="Terminal mostrando entrada liberada" loading="lazy">
-      <figcaption>Entrada liberada pelo day use pago</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/arena/09-terminal-negado.webp" width="1600" height="1000"
-        alt="Terminal mostrando entrada negada por pagamento pendente" loading="lazy">
-      <figcaption>Entrada negada: pagamento pendente</figcaption>
-    </figure>
-
-    <div class="modal-text">
-      <span class="card-tag">Profissional · Sistema completo</span>
-      <h2 id="modalTitulo">Gestão automatizada para arenas de beach tennis</h2>
-      <p class="modal-lead">Do grupo do WhatsApp à porta da arena: lista, cobrança, controle de entrada e gestão num
-        sistema só.</p>
-
-      <!-- CONFIRMAR: o contexto abaixo foi escrito a partir do sistema; ajuste se a realidade do cliente for outra -->
-      <h3>O problema</h3>
-      <p>Numa arena de beach tennis, quase tudo acontece no grupo do WhatsApp. A lista do day use é montada à mão,
-        alguém precisa cobrar cada jogador e conferir quem pagou, e na porta é preciso saber quem pode entrar. Com
-        quadras alugadas ao longo do dia, também fica fácil vender mais vagas do que a arena comporta.</p>
-
-      <h3>A solução</h3>
-      <p>Um sistema que atende os jogadores onde eles já estão. O bot publica a lista no grupo, inscreve quem responde e
-        manda o Pix no privado. A equipe acompanha tudo num painel e, na entrada, um terminal com leitor de QR code
-        libera ou barra a pessoa em segundos, registrando o motivo.</p>
-
-      <h3>Como funciona</h3>
-      <ol class="modal-steps">
-        <li>O bot publica a lista do day use no grupo da arena</li>
-        <li>O jogador manda <code>!eu</code> e entra na lista; quem é novo já é cadastrado</li>
-        <li>No privado, recebe o QR do Pix com o valor e o código copia e cola</li>
-        <li>A equipe confirma o pagamento no painel e o bot avisa o jogador</li>
-        <li>Na arena, um QR temporário enviado pelo bot (ou CPF + PIN) libera a entrada no terminal</li>
-      </ol>
-
-      <h3>Funcionalidades</h3>
-      <ul class="modal-list">
-        <li>Day use com vagas e horário, e lista de espera que sobe sozinha quando alguém cancela</li>
-        <li>Planos mensais e trimestrais com acesso livre no período</li>
-        <li>Agenda de quadras com aluguéis, quadras livres por hora e aviso quando um aluguel aperta o day use</li>
-        <li>Terminal de entrada com leitor de QR code USB ou CPF + PIN</li>
-        <li>Registro de cada tentativa de acesso, liberada ou negada, com o motivo</li>
-        <li>Painel com faturamento do dia, ocupação, pessoas e planos ativos</li>
-        <li>Landing page para o link da bio do Instagram, com vitrine de reels e métricas sem cookies</li>
-        <li>Modo noturno e fontes locais: o painel funciona mesmo sem internet na arena</li>
-      </ul>
-
-      <h3>Segurança e LGPD</h3>
-      <ul class="modal-list">
-        <li>QR de entrada temporário, assinado com HMAC e com a validade dentro do código: um print repassado depois do
-          prazo não abre nada</li>
-        <li>Trava anti-passback, por tempo ou por registro de saída</li>
-        <li>PIN guardado com hash, recusa de PINs fáceis e bloqueio após 5 erros</li>
-        <li>Limite de tentativas no login do painel</li>
-        <li>Cadastro facial só com termo de consentimento aceito pelo WhatsApp, e foto fora da pasta pública</li>
-        <li>Política de privacidade, e mapa do Google carregado só depois do aceite de cookies</li>
-      </ul>
-
-      <h3>Tecnologias</h3>
-      <ul class="project-stack">
-        <li>Node.js 22</li>
-        <li>Express 5</li>
-        <li>SQLite (node:sqlite)</li>
-        <li>Baileys · WhatsApp</li>
-        <li>Pix BR Code</li>
-        <li>HMAC</li>
-        <li>JavaScript</li>
-        <li>HTML &amp; CSS</li>
-      </ul>
-
-      <h3>Próximos passos</h3>
-      <ul class="modal-list">
-        <li>Pix automático: cobrança com QR dinâmico pela API Pix e confirmação sem a equipe</li>
-        <li>Integração com a catraca Control iD e reconhecimento facial (a API de validação para a catraca já está
-          pronta)</li>
-      </ul>
-
-      <p class="modal-note">As telas são de uma instância de demonstração com dados fictícios. A identidade visual do
-        cliente foi omitida.</p>
-    </div>
-  </template>
-
-
-  <!-- Conteúdo do projeto da RODOKARLLA -->
-  <template id="projeto-rodokarlla">
-    <figure><img src="assets/img/projetos/rodokarlla/01-inicio.webp" width="1600" height="1000"
-        alt="Capa com vídeo de caminhão na estrada">
-      <figcaption>Capa: vídeo em loop, partículas e chamada para o atendimento 24h</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/02-numeros-parceiros.webp" width="1600" height="1000"
-        alt="Faixa de números e carrossel de parceiros" loading="lazy">
-      <figcaption>Números animados e parceiros do agronegócio</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/03-do-plantio-a-colheita.webp" width="1600" height="1000"
-        alt="Trilha do plantio à colheita" loading="lazy">
-      <figcaption>Do plantio à colheita: trilha animada com os segmentos atendidos</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/04-unidades.webp" width="1600" height="1000"
-        alt="Mapa do Brasil com as unidades" loading="lazy">
-      <figcaption>Onde estamos: mapa com as unidades no TO, MA e PI</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/05-quem-somos.webp" width="1600" height="1000"
-        alt="Página Quem somos" loading="lazy">
-      <figcaption>Quem somos: a história da empresa</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/06-servicos.webp" width="1600" height="1000"
-        alt="Página de serviços" loading="lazy">
-      <figcaption>Serviços: fretes, CT-e, MDF-e, NF-e e frota própria</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/07-como-trabalhamos.webp" width="1600" height="1000"
-        alt="Seção Como trabalhamos" loading="lazy">
-      <figcaption>Como trabalhamos: cada viagem em 4 passos</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/08-contato.webp" width="1600" height="1000" alt="Página de contato"
-        loading="lazy">
-      <figcaption>Contato: canais de atendimento e unidades</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/09-perguntas.webp" width="1600" height="1000"
-        alt="Perguntas frequentes" loading="lazy">
-      <figcaption>Perguntas frequentes em acordeão</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/10-chamada-rodape.webp" width="1600" height="1000"
-        alt="Chamada para contato e rodapé" loading="lazy">
-      <figcaption>Chamada para contato e rodapé</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/rodokarlla/11-celular.webp" width="1600" height="1000"
-        alt="Versão para celular" loading="lazy">
-      <figcaption>Responsivo: pensado primeiro para o celular</figcaption>
-    </figure>
-
-    <div class="modal-text">
-      <span class="card-tag">Profissional · Landing page</span>
-      <h2 id="modalTitulo">Landing page para a RODOKARLLA</h2>
-      <p class="modal-lead">Um site com a cara de quem conhece a estrada, que leva o visitante direto ao atendimento
-        24h.</p>
-
-      <!-- CONFIRMAR: contexto escrito a partir do site; ajuste se o pedido do cliente foi outro -->
-      <h3>O desafio</h3>
-      <p>A RODOKARLLA agencia fretes, emite os documentos de transporte e leva cargas do agronegócio, com matriz no
-        Tocantins e filiais no Maranhão e no Piauí. Ela precisava de um site que passasse a seriedade de quem vive a
-        estrada, mostrasse os parceiros e as unidades e colocasse o cliente em contato com a equipe a qualquer hora.</p>
-
-      <h3>A solução</h3>
-      <p>Um tema WordPress feito do zero, sem page builder. O visual escuro e dourado conversa com a marca, a capa em
-        vídeo coloca o visitante na estrada e o WhatsApp está sempre a um toque. E tudo pode ser atualizado pela própria
-        empresa, pelo painel do WordPress, sem mexer em código.</p>
-
-      <h3>Destaques</h3>
-      <ul class="modal-list">
-        <li>Capa com vídeo em loop, botão de pausa e partículas animadas em canvas</li>
-        <li>Faixa de números com contadores animados</li>
-        <li>Carrossel infinito com as logos dos parceiros do agro</li>
-        <li>Trilha "do plantio à colheita" com um caminhão que percorre as etapas</li>
-        <li>Mapa do Brasil em SVG com os estados das unidades</li>
-        <li>Botão flutuante do WhatsApp com selo "Online 24h"</li>
-        <li>Perguntas frequentes em acordeão</li>
-        <li>Tela de carregamento, cursor personalizado e entrada animada dos blocos</li>
-      </ul>
-
-      <h3>Editável pelo painel</h3>
-      <ul class="modal-list">
-        <li>17 seções no Personalizar: textos, vídeos, imagens, contatos, SEO e liga/desliga de cada bloco</li>
-        <li>Tipos de conteúdo próprios para Serviços, Parceiros e Avaliações, com campos personalizados</li>
-        <li>Conteúdo inicial criado automaticamente ao ativar o tema</li>
-      </ul>
-
-      <h3>SEO e desempenho</h3>
-      <ul class="modal-list">
-        <li>Open Graph e Twitter Card para uma prévia bonita no WhatsApp</li>
-        <li>Dados estruturados schema.org LocalBusiness, com endereço, horário e contato</li>
-        <li>Fontes e ícones servidos pelo próprio tema, sem bibliotecas externas</li>
-        <li>Animações que respeitam a preferência por menos movimento</li>
-      </ul>
-
-      <h3>Tecnologias</h3>
-      <ul class="project-stack">
-        <li>WordPress</li>
-        <li>PHP</li>
-        <li>JavaScript</li>
-        <li>CSS</li>
-        <li>Customizer API</li>
-        <li>Custom Post Types</li>
-        <li>Schema.org</li>
-      </ul>
-
-      <h3>Links</h3>
-      <ul class="modal-list">
-        <li><a href="https://rodokarlla.com.br" target="_blank" rel="noopener">rodokarlla.com.br</a></li>
-        <li><a href="https://github.com/gusmcardoso/rodokarlla-tema" target="_blank" rel="noopener">Código no GitHub</a>
-        </li>
-      </ul>
-    </div>
-  </template>
-
-
-  <!-- Conteúdo do projeto ERP Porto Rural -->
-  <template id="projeto-porto-rural">
-    <figure><img src="assets/img/projetos/porto-rural/01-dashboard.webp" width="1600" height="1000"
-        alt="Dashboard com indicadores da loja">
-      <figcaption>Dashboard: produtos, pedidos, receita e alerta de estoque baixo</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/02-produtos.webp" width="1600" height="1000"
-        alt="Lista de produtos com custo, preço e margem" loading="lazy">
-      <figcaption>Produtos: custo, preço, margem calculada e avisos de estoque</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/03-cadastro-produto.webp" width="1600" height="1000"
-        alt="Formulário de cadastro de produto" loading="lazy">
-      <figcaption>Cadastro de produto com preço sugerido pela margem</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/04-lista-de-falta.webp" width="1600" height="1000"
-        alt="Nova lista de falta com busca no estoque" loading="lazy">
-      <figcaption>Lista de Falta: itens do estoque para pedir cotação</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/05-pdv.webp" width="1600" height="1000"
-        alt="PDV com busca de produtos" loading="lazy">
-      <figcaption>PDV do balcão: busca rápida, carrinho e desconto</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/06-controle-de-caixa.webp" width="1600" height="1000"
-        alt="Controle de caixa com formas de pagamento" loading="lazy">
-      <figcaption>Controle de caixa: fundo de troco, entradas, sangrias e pagamentos</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/07-notas-fiscais.webp" width="1600" height="1000"
-        alt="Notas fiscais importadas dos fornecedores" loading="lazy">
-      <figcaption>Notas fiscais importadas dos fornecedores</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/08-nfe-detalhe.webp" width="1600" height="1000"
-        alt="Detalhe de uma NF-e com itens e NCM" loading="lazy">
-      <figcaption>NF-e: chave de acesso, itens, NCM e valores</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/09-importar-nfe.webp" width="1600" height="1000"
-        alt="Importação de NF-e por XML ou SEFAZ" loading="lazy">
-      <figcaption>Importar NF-e por XML ou consulta na SEFAZ</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/porto-rural/10-configuracoes.webp" width="1600" height="1000"
-        alt="Configurações da loja" loading="lazy">
-      <figcaption>Configurações: dados da loja, razão social, CNPJ e WhatsApp</figcaption>
-    </figure>
-
-    <div class="modal-text">
-      <span class="card-tag">Profissional · Em uso</span>
-      <h2 id="modalTitulo">ERP e PDV da Porto Rural</h2>
-      <p class="modal-lead">Um sistema feito dentro da loja, por quem vive a rotina do balcão.</p>
-
-      <!-- CONFIRMAR: contexto escrito a partir do sistema e da sua função de gerente; ajuste se quiser -->
-      <h3>O desafio</h3>
-      <p>Uma loja agropecuária vende de tudo: ração, arame, ferragens, veterinária e defensivos, em unidade, metro ou
-        quilo. Controlar centenas de itens, saber o que está acabando, vender no balcão, fechar o caixa e dar entrada
-        nas notas dos fornecedores exigia um sistema que acompanhasse a operação de verdade.</p>
-
-      <h3>A solução</h3>
-      <p>Um ERP sob medida, que desenvolvi como gerente da loja. O estoque é alimentado pela própria NF-e do fornecedor,
-        o PDV agiliza o balcão e o caixa fecha com a conferência por forma de pagamento. Cada tela resolve uma
-        necessidade real do dia a dia.</p>
-
-      <h3>Funcionalidades</h3>
-      <ul class="modal-list">
-        <li>Dashboard com indicadores e alerta de estoque baixo</li>
-        <li>Produtos com custo, preço, margem calculada, unidades e queima de estoque</li>
-        <li>Lista de Falta para montar compras e pedir cotação aos fornecedores</li>
-        <li>PDV do balcão com fila de pedidos, busca rápida e desconto</li>
-        <li>Controle de caixa: fundo de troco, suprimento, sangria e fechamento</li>
-        <li>Importação de NF-e por XML ou consulta na SEFAZ com certificado A1</li>
-        <li>Auditoria de cada movimentação de estoque</li>
-        <li>Relatórios por período com exportação em PDF e CSV</li>
-      </ul>
-
-      <h3>Infra e DevOps</h3>
-      <ul class="modal-list">
-        <li>Dockerfile multi-stage: imagem final só com dependências de produção, sem root e com healthcheck</li>
-        <li>docker compose com MySQL 8.4, serviço de migrations e o app</li>
-        <li>Pipeline no GitHub Actions: typecheck, build, ambiente completo no Docker e teste de fumaça (health, login,
-          catálogo)</li>
-        <li>Imagem publicada no GitHub Container Registry a cada push; produção no Railway</li>
-      </ul>
-
-      <h3>Segurança</h3>
-      <ul class="modal-list">
-        <li>Senhas com bcrypt e sessão JWT em cookie HttpOnly</li>
-        <li>Helmet, CORS restrito e limite de tentativas no login e na API</li>
-        <li>Preços sempre validados no servidor, e custo nunca exposto em rotas públicas</li>
-      </ul>
-
-      <h3>Tecnologias</h3>
-      <ul class="project-stack">
-        <li>TypeScript</li>
-        <li>React 19</li>
-        <li>tRPC</li>
-        <li>Express</li>
-        <li>Drizzle ORM</li>
-        <li>MySQL</li>
-        <li>Tailwind</li>
-        <li>Docker</li>
-        <li>GitHub Actions</li>
-      </ul>
-
-      <p class="modal-note">Nos prints, nomes, telefones e e-mails de clientes e usuários foram substituídos por dados
-        fictícios.</p>
-    </div>
-  </template>
-
-
-  <!-- Conteúdo do projeto Uivo -->
-  <template id="projeto-uivo">
-    <figure><img src="assets/img/projetos/uivo/painel.webp" width="1440" height="680"
-        alt="Painel com a situação de cada site">
-      <figcaption>Painel: cada site com a situação, o tempo de resposta e o certificado</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/uivo/site.webp" width="1160" height="830"
-        alt="Detalhe de um site com gráficos de desempenho" loading="lazy">
-      <figcaption>Detalhe do site: disponibilidade, velocidade e histórico</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/uivo/avisos.webp" width="800" height="900"
-        alt="Configuração dos avisos" loading="lazy">
-      <figcaption>Avisos na hora em que algo sai do normal</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/uivo/relatorio.webp" width="1662" height="786"
-        alt="Relatório mensal para o cliente" loading="lazy">
-      <figcaption>Relatório mensal pronto para mandar ao cliente</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/uivo/status.webp" width="800" height="880"
-        alt="Página pública de status" loading="lazy">
-      <figcaption>Página de status pública</figcaption>
-    </figure>
-    <figure><img src="assets/img/projetos/uivo/celular.webp" width="1282" height="900"
-        alt="Uivo no celular" loading="lazy">
-      <figcaption>Funciona no celular</figcaption>
-    </figure>
-
-    <div class="modal-text">
-      <span class="card-tag">Produto próprio · Open source</span>
-      <h2 id="modalTitulo">Uivo: o vigia dos sites que eu entrego</h2>
-      <p class="modal-lead">Se um site que eu fiz cair às 3 da manhã, eu fico sabendo antes do cliente.</p>
-
-      <h3>Por que eu criei</h3>
-      <p>Entregar o site é metade do trabalho. A outra metade é garantir que ele continue no ar: certificado que
-        vence, domínio que expira, servidor que fica lento. Em vez de esperar o cliente reclamar, criei um monitor
-        que vigia tudo isso o tempo todo.</p>
-
-      <h3>O que ele faz</h3>
-      <ul class="modal-list">
-        <li>Confere cada site a cada minuto e avisa na hora se ele cair</li>
-        <li>Vigia o vencimento do certificado de segurança (HTTPS) e do domínio</li>
-        <li>Mede a velocidade e a nota de desempenho das páginas</li>
-        <li>Confere os cabeçalhos de segurança de cada site</li>
-        <li>Gera um relatório mensal por cliente e uma página de status pública</li>
-        <li>Mostra os visitantes de cada site hospedado na Vercel</li>
-      </ul>
-
-      <h3>Tecnologias</h3>
-      <ul class="project-stack">
-        <li>Node.js</li>
-        <li>TypeScript</li>
-        <li>Fastify</li>
-        <li>React</li>
-        <li>SQLite</li>
-        <li>Docker</li>
-        <li>Prometheus</li>
-        <li>Grafana</li>
-      </ul>
-
-      <h3>Links</h3>
-      <ul class="modal-list">
-        <li><a href="https://github.com/gusmcardoso/uivo" target="_blank" rel="noopener">Código no GitHub</a></li>
-      </ul>
-
-      <p class="modal-note">As telas são de uma instância de demonstração com dados fictícios.</p>
-    </div>
-  </template>
-
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>Gustavo Martins</strong> · Porto Nacional / TO · Brasil</p>
-      <div class="footer-creditos">
-  <a class="gm-credito" href="#topo" title="Gustavo Martins — Desenvolvimento web"><span class="gm-credito__texto">© 2026 · Desenvolvido por</span><svg class="gm-credito__logo" viewBox="0 0 213 127" role="img" aria-label="gm"><defs><filter id="gm-credito-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><g class="gm-credito__brilho" filter="url(#gm-credito-glow)"><use href="#gm-credito-chaves"/><use href="#gm-credito-letras"/></g><path id="gm-credito-chaves" d="M43.392 108.656C39.808 108.656 36.64 107.952 33.888 106.544C31.2 105.136 29.152 103.152 27.744 100.592C26.336 98.096 25.728 95.088 25.92 91.568L26.88 76.976C27.072 74.352 26.528 72.368 25.248 71.024C24.032 69.68 21.952 69.008 19.008 69.008H7.584V57.968H19.008C21.952 57.968 24.032 57.296 25.248 55.952C26.528 54.608 27.072 52.656 26.88 50.096L25.92 35.024C25.728 31.568 26.336 28.592 27.744 26.096C29.152 23.6 31.2 21.68 33.888 20.336C36.64 18.992 39.808 18.32 43.392 18.32H50.016V29.36H45.12C42.816 29.36 40.992 29.904 39.648 30.992C38.368 32.08 37.792 33.808 37.92 36.176L38.88 51.152C39.136 54.928 38.016 57.968 35.52 60.272C33.024 62.576 29.536 63.728 25.056 63.728V63.056C29.472 63.056 32.928 64.24 35.424 66.608C37.984 68.912 39.136 71.984 38.88 75.824L37.92 90.8C37.856 92.912 38.464 94.576 39.744 95.792C41.088 96.944 42.88 97.52 45.12 97.52H50.016V108.656H43.392ZM162.992 108.656V97.52H167.888C170.128 97.52 171.92 96.944 173.264 95.792C174.608 94.576 175.216 92.912 175.088 90.8L174.128 75.824C173.872 71.984 174.992 68.912 177.488 66.608C180.048 64.24 183.536 63.056 187.952 63.056V63.728C183.536 63.728 180.048 62.576 177.488 60.272C174.992 57.968 173.872 54.928 174.128 51.152L175.088 36.176C175.216 33.808 174.608 32.08 173.264 30.992C171.984 29.904 170.192 29.36 167.888 29.36H162.992V18.32H169.616C173.2 18.32 176.336 18.992 179.024 20.336C181.776 21.68 183.856 23.6 185.264 26.096C186.672 28.592 187.28 31.568 187.088 35.024L186.128 50.096C185.936 52.656 186.48 54.608 187.76 55.952C189.04 57.296 191.12 57.968 194 57.968H205.424V69.008H194C191.12 69.008 189.04 69.68 187.76 71.024C186.48 72.368 185.936 74.352 186.128 76.976L187.088 91.568C187.28 95.088 186.672 98.096 185.264 100.592C183.856 103.152 181.776 105.136 179.024 106.544C176.336 107.952 173.2 108.656 169.616 108.656H162.992Z" fill="#F26B1D"/><path id="gm-credito-letras" d="M66.3945 115.28V105.296H82.0425C84.7305 105.296 86.7465 104.624 88.0905 103.28C89.4345 102 90.1065 100.144 90.1065 97.712V93.776L90.2985 83.888H87.7065L90.2985 81.296C90.2985 85.584 89.0185 88.944 86.4585 91.376C83.9625 93.744 80.5705 94.928 76.2825 94.928C70.9065 94.928 66.6185 93.104 63.4185 89.456C60.2825 85.808 58.7145 80.88 58.7145 74.672V64.4C58.7145 58.256 60.2825 53.36 63.4185 49.712C66.6185 46.064 70.9065 44.24 76.2825 44.24C80.5705 44.24 83.9625 45.456 86.4585 47.888C89.0185 50.256 90.2985 53.584 90.2985 57.872L87.7065 55.28H90.2985L90.0105 45.2H102.01V98C102.01 103.312 100.25 107.504 96.7305 110.576C93.2105 113.712 88.3785 115.28 82.2345 115.28H66.3945ZM80.3145 84.56C83.3865 84.56 85.7545 83.664 87.4185 81.872C89.1465 80.016 90.0105 77.456 90.0105 74.192V64.976C90.0105 61.712 89.1465 59.184 87.4185 57.392C85.7545 55.536 83.3865 54.608 80.3145 54.608C77.2425 54.608 74.8745 55.504 73.2105 57.296C71.5465 59.088 70.7145 61.648 70.7145 64.976V74.192C70.7145 77.52 71.5465 80.08 73.2105 81.872C74.8745 83.664 77.2425 84.56 80.3145 84.56ZM108.597 98V45.2H118.389V52.304H120.405L118.773 54.032C118.773 51.088 119.605 48.72 121.269 46.928C122.933 45.136 125.077 44.24 127.701 44.24C130.517 44.24 132.693 45.392 134.229 47.696C135.829 50 136.629 53.104 136.629 57.008L134.517 52.304H137.781L136.533 54.032C136.533 51.088 137.365 48.72 139.029 46.928C140.693 45.136 142.901 44.24 145.653 44.24C148.917 44.24 151.509 45.456 153.429 47.888C155.349 50.32 156.309 53.616 156.309 57.776V98H145.749V58.256C145.749 56.528 145.365 55.184 144.597 54.224C143.829 53.2 142.709 52.688 141.237 52.688C139.829 52.688 138.709 53.168 137.877 54.128C137.109 55.088 136.725 56.464 136.725 58.256V98H128.085V58.256C128.085 56.464 127.701 55.088 126.933 54.128C126.165 53.168 125.045 52.688 123.573 52.688C122.101 52.688 120.981 53.168 120.213 54.128C119.509 55.088 119.157 56.464 119.157 58.256V98H108.597Z" fill="currentColor"/></svg></a>
-        <a class="selo-uivo" href="https://140-238-184-58.sslip.io/status" target="_blank" rel="noopener" title="Status do site, monitorado com Uivo"><img src="https://140-238-184-58.sslip.io/badge/2.svg" alt="Monitorado com Uivo" width="200" height="24" loading="lazy"></a>
-      </div>
+    <div class="c rodape__base">
+      <p>© 2026 Gustavo Martins · <a href="/garantia/">Garantia</a> · <a href="/duvidas/">Dúvidas</a></p>
+      <a class="selo-uivo" href="https://140-238-184-58.sslip.io/status" target="_blank" rel="noopener" title="Status do site, monitorado com Uivo"><img src="https://140-238-184-58.sslip.io/badge/2.svg" alt="Monitorado com Uivo" width="200" height="24" loading="lazy"></a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261127" defer></script>
-  <!-- Vercel Web Analytics (sem cookies). Só existe no deploy da Vercel; no XAMPP/Docker dá 404, sem efeito na página. -->
+  <script src="/assets/js/main.js?v=20261127b" defer></script>
+  <!-- Vercel Web Analytics (sem cookies). Só existe no deploy da Vercel; fora dela dá 404, sem efeito na página. -->
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 

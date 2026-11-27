@@ -1,7 +1,10 @@
 # Portfólio — Gustavo Martins
 
-Site pessoal de Gustavo Martins, analista de sistemas (Fullstack & DevOps), em Porto Nacional/TO.
+Site de vendas de Gustavo Martins {gm}: sites, landing pages e sistemas sob medida, em Porto Nacional/TO.
 É um site estático (HTML, CSS e JavaScript puros), empacotado em Docker e publicado por um pipeline de CI/CD.
+
+Páginas: início, `/servicos/{landing-page,site-institucional,sistema-sob-medida}/`,
+`/projetos/{rodokarlla,porto-rural,uivo}/`, `/garantia/` e `/duvidas/`.
 
 ## Arquitetura
 
@@ -27,10 +30,16 @@ Servidor:  Internet ──► Caddy (HTTPS automático, :443) ──► Nginx se
 | `deploy/Caddyfile` | HTTPS automático (Let's Encrypt), HSTS e redirecionamento de `www` |
 | `.github/workflows/ci-cd.yml` | Pipeline completo |
 | `.github/dependabot.yml` | Atualização automática das actions e da imagem base |
+| `tools/gerar_paginas.py` | Gera todos os `.html` (cabeçalho, rodapé, preços e textos ficam aqui) |
 
 ## Rodando localmente
 
-Sem Docker, pelo XAMPP: `http://localhost/portfolio/`
+Os links usam caminhos a partir da raiz (`/assets/...`), então sirva a pasta na raiz de um servidor:
+
+```bash
+python -m http.server 8765
+# http://localhost:8765
+```
 
 Com Docker:
 
@@ -94,12 +103,15 @@ TAG=<hash-do-commit> docker compose -f docker-compose.prod.yml up -d
 
 ## Manutenção
 
-- **Script inline e CSP**: o `<script>` do `<head>` do `index.html` é liberado na CSP por hash.
+- **Script inline e CSP**: o `<script>` do `<head>` de todas as páginas é liberado na CSP por hash.
   Se alterá-lo, recalcule e atualize o `docker/nginx.conf` **e** o `vercel.json`:
   ```bash
   node -e "const s=\"document.documentElement.classList.remove('no-js');\";console.log(require('crypto').createHash('sha256').update(s).digest('base64'))"
   ```
-- **Validar HTML** antes do push: `npx html-validate@9 index.html credito/index.html`
+- **Textos, preços e páginas**: edite `tools/gerar_paginas.py` e rode `python tools/gerar_paginas.py`.
+  Os `.html` são gerados; não edite à mão.
+- **Validar HTML** antes do push:
+  `npx html-validate@9 index.html credito/index.html servicos/*/index.html projetos/*/index.html garantia/index.html duvidas/index.html`
 - **Selo "Desenvolvido por"** para sites de clientes: `credito/index.html`
 
 <br>

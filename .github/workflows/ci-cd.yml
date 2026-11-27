@@ -27,7 +27,7 @@ jobs:
           node-version: 22
 
       - name: html-validate
-        run: npx --yes html-validate@9 index.html credito/index.html
+        run: npx --yes html-validate@9 index.html credito/index.html servicos/*/index.html projetos/*/index.html garantia/index.html duvidas/index.html
 
   # ──────────────────── 2. Build + teste do container ────────────────────
   build:
@@ -70,6 +70,10 @@ jobs:
           body=$(curl -fsS http://localhost:8080/)
           grep -q "Gustavo Martins" <<< "$body"
           curl -fsS -o /dev/null http://localhost:8080/credito/
+          curl -fsS -o /dev/null http://localhost:8080/servicos/landing-page/
+          curl -fsS -o /dev/null http://localhost:8080/projetos/rodokarlla/
+          curl -fsS -o /dev/null http://localhost:8080/garantia/
+          curl -fsS -o /dev/null http://localhost:8080/duvidas/
           curl -fsS -o /dev/null http://localhost:8080/assets/css/style.css
           curl -fsS -o /dev/null http://localhost:8080/assets/js/main.js
 
