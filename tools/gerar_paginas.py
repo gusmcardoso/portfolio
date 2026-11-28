@@ -14,12 +14,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261128a'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261128b'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
 TEL_TEXTO = '(63)&nbsp;98404&#8209;9968'  # espaço e hífen que não quebram (regra do html-validate)
-EMAIL = 'gustavo@rodokarlla.com.br'
+EMAIL = 'gmartinscardoso@proton.me'  # provisório, até ter o e-mail no domínio próprio
 LINKEDIN = 'https://www.linkedin.com/in/gustavomartinsc'
 GITHUB = 'https://github.com/gusmcardoso'
 STATUS = 'https://140-238-184-58.sslip.io/status'
@@ -157,11 +157,11 @@ MANUTENCAO = dict(preco='99', itens=['Hospedagem e domínio acompanhados', 'Back
 # ─── Conteúdo: projetos ──────────────────────────────────────────────────
 PROJETOS = [
     dict(
-        slug='rodokarlla', nome='RODOKARLLA', tag='Site institucional · Transportadora do agro', servico='site-institucional',
+        slug='rodokarlla', nome='Rodokarlla', tag='Site institucional · Transportadora do agro', servico='site-institucional',
         resumo='Site novo para uma transportadora do agro: claro, direto e com o pedido de cotação a um toque.',
         capa='/assets/img/projetos/rodokarlla-v2/01-inicio.webp',
         site='https://rodokarlla.com.br', codigo='',  # repositório do tema é privado (cliente)
-        desafio='A RODOKARLLA agencia fretes, emite os documentos de transporte e leva cargas do agro, com matriz no Tocantins e filiais no Maranhão e no Piauí. A primeira versão do site apostava em efeitos visuais e em muitas seções. Com o uso, ficou claro que o cliente de uma transportadora quer outra coisa: saber rápido se a empresa atende a sua rota e como pedir uma cotação.',
+        desafio='A Rodokarlla agencia fretes, emite os documentos de transporte e leva cargas do agro, com matriz no Tocantins e filiais no Maranhão e no Piauí. A primeira versão do site apostava em efeitos visuais e em muitas seções. Com o uso, ficou claro que o cliente de uma transportadora quer outra coisa: saber rápido se a empresa atende a sua rota e como pedir uma cotação.',
         solucao='Refiz o tema do zero com outra lógica: menos coisa, mais clareza. Fundo claro, a frota real em destaque, os serviços e o "como trabalhamos" logo na página inicial e o botão "Pedir cotação" sempre à vista, abrindo o WhatsApp com origem, destino e carga já perguntados. Tudo continua editável pelo painel do WordPress.',
         passos=[('Capa com a frota', 'Vídeo curto do caminhão da empresa, título direto e dois caminhos: cotação pelo WhatsApp ou ligação.'),
                 ('Serviços e processo', 'Os seis serviços e as quatro etapas de uma viagem, na mesma página.'),
@@ -287,7 +287,7 @@ def head(titulo, descricao, caminho):
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v={VERSAO}">
 </head>
 
@@ -312,7 +312,7 @@ def grupo_menu(id_, rotulo, itens, rodape=None):
 def header():
     servicos = grupo_menu('servicos', 'Serviços',
                           [(s['nome'], f'a partir de R$ {s["preco"]}', f'/servicos/{s["slug"]}/') for s in SERVICOS],
-                          ('Garantia de 90 dias + monitoramento inclusos', '/garantia/'))
+                          ('90 dias de garantia + monitoramento', '/garantia/'))
     projetos = grupo_menu('projetos', 'Projetos',
                           [(p['nome'], p['tag'].split(' · ')[0], f'/projetos/{p["slug"]}/') for p in PROJETOS])
     trabalho = grupo_menu('trabalho', 'Como trabalho', [
@@ -440,17 +440,46 @@ def cartao_plano(s):
             <h3 class="plano__nome">{e(s["nome"])}</h3>
             <p class="plano__resumo">{e(s["resumo"])}</p>
             {lista_seta(s["inclui"][:4])}
-            <details class="plano__mais">
-              <summary>Saiba mais <span>+</span></summary>
-              <p><strong>Para quem é:</strong> {e(s["para_quem"][0])}.</p>
-              <p>{e(s["nao_e"])}</p>
-            </details>
+            <button type="button" class="plano__mais" data-janela="saiba-{s["slug"]}" aria-haspopup="dialog">Saiba mais <span aria-hidden="true">+</span></button>
             <div class="plano__rodape"><span>{e(s["prazo"][0].upper() + s["prazo"][1:])}</span><strong>a partir de R$ {s["preco"]}</strong></div>
             <div class="plano__acoes">
               <a class="btn btn--escuro" href="{wa(f"Olá Gustavo, vi seu site e quero um orçamento de {s['nome'].lower()}.")}" target="_blank" rel="noopener">Quero {"um" if s["slug"] == "sistema-sob-medida" else "uma" if s["slug"] == "landing-page" else "um"} {e(s["nome"].lower())}</a>
               <a class="btn btn--linha" href="/servicos/{s["slug"]}/">Ver detalhes {ic("seta")}</a>
             </div>
           </article>'''
+
+
+def janela_plano(s):
+    """Janela do "Saiba mais": benefícios do serviço e um projeto real do mesmo tipo."""
+    caso = PROJ[s['caso']]
+    tipo = caso['tag'].split(' · ')[0]
+    def minuscula(texto):  # "Código próprio" -> "código próprio", mas "HTTPS" continua igual
+        return texto[0].lower() + texto[1:] if texto[1:2].islower() else texto
+
+    beneficios = [f'{t}: {minuscula(d)}' for _, t, d in s['tecnico']] + [f'Ideal para: {minuscula(s["para_quem"][0])}']
+    site = (f'<a class="btn btn--linha btn--pq" href="{caso["site"]}" target="_blank" rel="noopener">Visitar o site {ic("externo", "ic ic--p")}</a>'
+            if caso['site'] else '')
+    return f'''<dialog class="janela" id="saiba-{s["slug"]}" aria-labelledby="saiba-{s["slug"]}-titulo">
+      <div class="janela__corpo">
+        <button type="button" class="janela__fechar" data-fechar aria-label="Fechar">{ic("fechar")}</button>
+        <h3 class="janela__titulo" id="saiba-{s["slug"]}-titulo">{e(s["nome"])}</h3>
+        <p class="janela__resumo">{e(s["lead"])}</p>
+        <p class="mini">Benefícios</p>
+        {lista_check(beneficios)}
+        <p class="mini mini--espaco">Projeto real</p>
+        <a class="janela__projeto" href="/projetos/{caso["slug"]}/">{navegador(caso["capa"], endereco_vitrine(caso), alt="Tela do projeto " + caso["nome"])}</a>
+        <p class="janela__nome">{e(tipo)} — {e(caso["nome"])}</p>
+        <p class="janela__texto">{e(caso["resumo"])}</p>
+        <div class="acoes">
+          <a class="btn btn--escuro btn--pq" href="/projetos/{caso["slug"]}/">Ver o case {ic("seta")}</a>
+          {site}
+        </div>
+        <div class="janela__pe">
+          <span>{e(s["prazo"][0].upper() + s["prazo"][1:])} · <strong>a partir de R$ {s["preco"]}</strong></span>
+          <a class="link" href="/servicos/{s["slug"]}/">Ver todos os detalhes {ic("seta", "ic ic--p")}</a>
+        </div>
+      </div>
+    </dialog>'''
 
 
 def navegador(img, url, larg=1600, alt_=1000, alt=''):
@@ -494,6 +523,7 @@ def pagina_inicio():
         f'<li class="perfil revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p><a class="link" href="/servicos/{s}/">Ver plano {e(SERV[s]["nome"])} {ic("seta", "ic ic--p")}</a></li>'
         for i, t, d, s in PARA_QUEM)
     planos = '\n          '.join(cartao_plano(s) for s in SERVICOS)
+    janelas = '\n    '.join(janela_plano(s) for s in SERVICOS)
     projetos = '\n          '.join(cartao_projeto(p, i == 2) for i, p in enumerate(PROJETOS))
     faq_top = [FAQ[0][1][0], FAQ[0][1][1], FAQ[1][1][0], FAQ[2][1][0], FAQ[2][1][1], FAQ[1][1][2]]
     return head('Gustavo Martins — Sites, landing pages e sistemas sob medida',
@@ -508,8 +538,8 @@ def pagina_inicio():
             <a class="btn btn--marca" href="{wa(WA_PADRAO)}" target="_blank" rel="noopener">Começar meu projeto {ic('seta')}</a>
           </div>
         </div>
-        <a class="vitrine" href="/projetos/rodokarlla/" aria-label="Ver o case da RODOKARLLA">
-          {navegador(rk["capa"], "rodokarlla.com.br", alt="Site da RODOKARLLA, feito por Gustavo Martins")}
+        <a class="vitrine" href="/projetos/rodokarlla/" aria-label="Ver o case da Rodokarlla">
+          {navegador(rk["capa"], "rodokarlla.com.br", alt="Site da Rodokarlla, feito por Gustavo Martins")}
           <span class="celular-moldura" aria-hidden="true"><img src="/assets/img/projetos/rodokarlla-v2/celular.webp" width="390" height="844" alt=""></span>
           <span class="vitrine__selo"><i></i><span><strong>No ar e monitorado</strong>pelo Uivo, 24 horas</span></span>
         </a>
@@ -542,6 +572,7 @@ def pagina_inicio():
         </div>
       </div>
     </section>
+    {janelas}
 
     <section class="secao secao--branca" id="como-funciona">
       <div class="c">

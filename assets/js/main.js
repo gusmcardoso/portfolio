@@ -53,6 +53,17 @@
   });
   document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => fecharGrupos()));
 
+  /* Janelas do "Saiba mais" (planos) ----------------------------------------- */
+  // Abre pelo botão com data-janela; fecha no X, clicando no fundo escurecido ou com Esc (nativo do <dialog>).
+  document.querySelectorAll('[data-janela]').forEach((b) => {
+    const janela = document.getElementById(b.dataset.janela);
+    if (!janela || typeof janela.showModal !== 'function') return;
+    b.addEventListener('click', () => janela.showModal());
+    janela.querySelector('[data-fechar]')?.addEventListener('click', () => janela.close());
+    janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
+    janela.addEventListener('close', () => b.focus());
+  });
+
   /* Topo com borda depois de rolar ----------------------------------------- */
   const rolar = () => topo && topo.classList.toggle('rolou', window.scrollY > 8);
   rolar();
