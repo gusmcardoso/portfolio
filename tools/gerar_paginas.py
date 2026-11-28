@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261127c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261128a'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
@@ -160,7 +160,7 @@ PROJETOS = [
         slug='rodokarlla', nome='RODOKARLLA', tag='Site institucional · Transportadora do agro', servico='site-institucional',
         resumo='Site novo para uma transportadora do agro: claro, direto e com o pedido de cotação a um toque.',
         capa='/assets/img/projetos/rodokarlla-v2/01-inicio.webp',
-        site='https://rodokarlla.com.br', codigo='https://github.com/gusmcardoso/rodokarlla-tema',
+        site='https://rodokarlla.com.br', codigo='',  # repositório do tema é privado (cliente)
         desafio='A RODOKARLLA agencia fretes, emite os documentos de transporte e leva cargas do agro, com matriz no Tocantins e filiais no Maranhão e no Piauí. A primeira versão do site apostava em efeitos visuais e em muitas seções. Com o uso, ficou claro que o cliente de uma transportadora quer outra coisa: saber rápido se a empresa atende a sua rota e como pedir uma cotação.',
         solucao='Refiz o tema do zero com outra lógica: menos coisa, mais clareza. Fundo claro, a frota real em destaque, os serviços e o "como trabalhamos" logo na página inicial e o botão "Pedir cotação" sempre à vista, abrindo o WhatsApp com origem, destino e carga já perguntados. Tudo continua editável pelo painel do WordPress.',
         passos=[('Capa com a frota', 'Vídeo curto do caminhão da empresa, título direto e dois caminhos: cotação pelo WhatsApp ou ligação.'),
@@ -259,6 +259,9 @@ FAQ = [
 
 
 # ─── Blocos comuns ───────────────────────────────────────────────────────
+WA_PADRAO = 'Olá Gustavo, vi seu site e gostaria de começar um projeto.'
+
+
 def head(titulo, descricao, caminho):
     url_og = '/assets/img/og-cover.png'
     return f'''<!doctype html>
@@ -271,7 +274,7 @@ def head(titulo, descricao, caminho):
   <title>{e(titulo)}</title>
   <meta name="description" content="{e(descricao)}">
   <meta name="author" content="Gustavo Martins">
-  <meta name="theme-color" content="#0B0C0A">
+  <meta name="theme-color" content="#F6F4EE">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{e(titulo)}">
   <meta property="og:description" content="{e(descricao)}">
@@ -309,31 +312,30 @@ def grupo_menu(id_, rotulo, itens, rodape=None):
 def header():
     servicos = grupo_menu('servicos', 'Serviços',
                           [(s['nome'], f'a partir de R$ {s["preco"]}', f'/servicos/{s["slug"]}/') for s in SERVICOS],
-                          ('Garantia de 90 dias + monitoramento', '/garantia/'))
+                          ('Garantia de 90 dias + monitoramento inclusos', '/garantia/'))
     projetos = grupo_menu('projetos', 'Projetos',
-                          [(p['nome'], p['tag'].split(' · ')[0], f'/projetos/{p["slug"]}/') for p in PROJETOS],
-                          ('Ver todos os projetos', '/#projetos'))
+                          [(p['nome'], p['tag'].split(' · ')[0], f'/projetos/{p["slug"]}/') for p in PROJETOS])
     trabalho = grupo_menu('trabalho', 'Como trabalho', [
-        ('Como funciona', '', '/#como-trabalho'),
+        ('Como funciona', '', '/#como-funciona'),
         ('Garantia de 90 dias', '', '/garantia/'),
         ('Manutenção mensal', f'R$ {MANUTENCAO["preco"]}/mês', '/garantia/#manutencao'),
-        ('Dúvidas frequentes', '', '/duvidas/'),
+        ('Uivo, o monitoramento', '', '/projetos/uivo/'),
         ('Quem faz', '', '/#sobre'),
     ])
     return f'''  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo" id="topo">
-    <div class="c topo__in">
+    <div class="topo__barra">
       <a class="marca" href="/" aria-label="Gustavo Martins — início">
-        <img src="/assets/img/logo/simbolo-escuro.svg" width="213" height="127" alt="">
+        <img src="/assets/img/logo/simbolo-claro.svg" width="213" height="127" alt="">
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
         <ul class="nav__lista">
           {servicos}
           {projetos}
           {trabalho}
-          <li class="nav__item"><a href="/#sobre" class="nav__link">Quem faz</a></li>
+          <li class="nav__item"><a href="/duvidas/" class="nav__link">Dúvidas</a></li>
         </ul>
-        <a class="btn btn--p btn--pq" href="{wa('Olá Gustavo, vi seu site e gostaria de um orçamento.')}" target="_blank" rel="noopener">Pedir orçamento</a>
+        <a class="btn btn--marca btn--pq" href="{wa(WA_PADRAO)}" target="_blank" rel="noopener">Começar projeto</a>
       </nav>
       <button type="button" class="nav-botao" id="navBotao" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
         {ic('menu', 'ic ic--abrir')}{ic('fechar', 'ic ic--fechar')}
@@ -345,20 +347,17 @@ def header():
 '''
 
 
-def chamada_final(titulo='Tem um projeto em mente? <em>Vamos tirar do papel.</em>',
-                  texto='Me conte o que você precisa. Respondo no mesmo dia pelo WhatsApp e mando a proposta em até 2 dias úteis.',
-                  msg='Olá Gustavo, vi seu site e gostaria de um orçamento.'):
-    return f'''    <section class="secao chamada" id="contato">
-      <div class="c">
-        <div class="chamada__caixa revela">
-          <h2 class="chamada__titulo">{titulo}</h2>
-          <p class="chamada__texto">{texto}</p>
-          <div class="acoes">
-            <a class="btn btn--p" href="{wa(msg)}" target="_blank" rel="noopener">{ic('whats')} Conversar no WhatsApp</a>
-            <a class="btn btn--l" href="mailto:{EMAIL}?subject=Or%C3%A7amento%20pelo%20site">{ic('email')} {EMAIL}</a>
-          </div>
-          <p class="status"><i></i> Agenda aberta para novos projetos · orçamento sem compromisso</p>
+def chamada_final(titulo='Vamos tirar do papel?',
+                  texto='Me conte o que você precisa. Respondo no mesmo dia pelo WhatsApp e mando a proposta, com escopo, prazo e valor, em até 2 dias úteis.',
+                  msg=WA_PADRAO, botao='Começar meu projeto'):
+    return f'''    <section class="secao secao--fim" id="contato">
+      <div class="c c--estreito centro revela">
+        <h2 class="titulo">{titulo}</h2>
+        <p class="sub">{texto}</p>
+        <div class="acoes acoes--centro">
+          <a class="btn btn--marca" href="{wa(msg)}" target="_blank" rel="noopener">{e(botao)} {ic('seta')}</a>
         </div>
+        <p class="contato-linha"><a href="mailto:{EMAIL}">{EMAIL}</a><span aria-hidden="true">·</span><a href="tel:{TEL}">{TEL_TEXTO}</a></p>
       </div>
     </section>
 '''
@@ -366,26 +365,29 @@ def chamada_final(titulo='Tem um projeto em mente? <em>Vamos tirar do papel.</em
 
 def footer():
     serv = ''.join(f'<li><a href="/servicos/{s["slug"]}/">{e(s["nome"])}</a></li>' for s in SERVICOS)
-    proj = ''.join(f'<li><a href="/projetos/{p["slug"]}/">{e(p["nome"])}</a></li>' for p in PROJETOS)
     return f'''  </main>
 
   <footer class="rodape">
     <div class="c rodape__grade">
       <div class="rodape__marca">
         <img src="/assets/img/logo/simbolo-escuro.svg" width="213" height="127" alt="{{gm}} Gustavo Martins" loading="lazy">
-        <p>Sites, landing pages e sistemas sob medida, com preço fechado e monitoramento depois da entrega. Porto Nacional/TO, para todo o Brasil.</p>
+        <p>Sites, landing pages e sistemas sob medida para quem leva o próprio negócio a sério.</p>
+        <p class="rodape__lema">Porto Nacional · TO</p>
       </div>
       <div><h2 class="rodape__titulo">Serviços</h2><ul>{serv}<li><a href="/garantia/#manutencao">Manutenção mensal</a></li></ul></div>
-      <div><h2 class="rodape__titulo">Projetos</h2><ul>{proj}</ul></div>
+      <div><h2 class="rodape__titulo">Navegação</h2><ul>
+        <li><a href="/#projetos">Projetos</a></li><li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/garantia/">Garantia de 90 dias</a></li><li><a href="/duvidas/">Dúvidas</a></li><li><a href="/#sobre">Quem faz</a></li>
+      </ul></div>
       <div><h2 class="rodape__titulo">Contato</h2><ul>
-        <li><a href="{wa('Olá Gustavo, vi seu site e gostaria de um orçamento.')}" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="tel:{TEL}">{TEL_TEXTO}</a></li>
-        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="{wa(WA_PADRAO)}" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:{EMAIL}">E-mail</a></li>
+        <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></li>
       </ul></div>
     </div>
     <div class="c rodape__base">
-      <p>© 2026 Gustavo Martins · <a href="/garantia/">Garantia</a> · <a href="/duvidas/">Dúvidas</a></p>
+      <p>© 2026 Gustavo Martins · Todos os direitos reservados</p>
       <a class="selo-uivo" href="{STATUS}" target="_blank" rel="noopener" title="Status do site, monitorado com Uivo"><img src="{SELO}" alt="Monitorado com Uivo" width="200" height="24" loading="lazy"></a>
     </div>
   </footer>
@@ -406,185 +408,191 @@ def trilha(*itens):
     return '<nav class="trilha" aria-label="Você está em">' + '<span aria-hidden="true">/</span>'.join(partes) + '</nav>'
 
 
-def cabeca_secao(rotulo, titulo, texto='', centro=False, id_titulo=''):
-    idt = f' id="{id_titulo}"' if id_titulo else ''
-    t = f'<p class="cabeca__texto">{texto}</p>' if texto else ''
-    return f'''<header class="cabeca{' cabeca--centro' if centro else ''} revela">
-          <p class="rotulo">{rotulo}</p>
-          <h2 class="cabeca__titulo"{idt}>{titulo}</h2>
-          {t}
-        </header>'''
+def cabeca_secao(titulo, texto='', rotulo='', centro=True):
+    r = f'<p class="rotulo">{rotulo}</p>' if rotulo else ''
+    t = f'<p class="sub">{texto}</p>' if texto else ''
+    return f'<header class="cabeca{" centro" if centro else ""} revela">{r}<h2 class="titulo">{titulo}</h2>{t}</header>'
 
 
 def lista_check(itens, classe='checks'):
     return f'<ul class="{classe}">' + ''.join(f'<li>{ic("check")}<span>{e(i)}</span></li>' for i in itens) + '</ul>'
 
 
+def lista_seta(itens):
+    return '<ul class="setas">' + ''.join(f'<li><span aria-hidden="true">→</span>{e(i)}</li>' for i in itens) + '</ul>'
+
+
 def passos_html(passos):
     return '<ol class="passos">' + ''.join(
-        f'<li class="passo revela"><span class="passo__n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>'
+        f'<li class="passo revela"><span class="passo__n">{i + 1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>'
         for i, (t, d) in enumerate(passos)) + '</ol>'
 
 
-def faq_html(perguntas, abrir_primeira=True):
-    return '<div class="faq">' + ''.join(
-        f'<details class="faq__item"{" open" if abrir_primeira and i == 0 else ""}><summary>{e(q)}{ic("mais")}</summary><p>{e(a)}</p></details>'
+def faq_html(perguntas, abrir_primeira=False):
+    return '<div class="faq revela">' + ''.join(
+        f'<details class="faq__item"{" open" if abrir_primeira and i == 0 else ""}><summary>{e(q)}<span class="faq__mais">{ic("mais")}</span></summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(perguntas)) + '</div>'
 
 
 def cartao_plano(s):
     return f'''<article class="plano revela">
-            <div class="plano__topo">{ic(s["icone"], "ic plano__icone")}<span class="plano__tag">{e(s["tag"])}</span></div>
+            <p class="plano__tag">{e(s["tag"])}</p>
             <h3 class="plano__nome">{e(s["nome"])}</h3>
             <p class="plano__resumo">{e(s["resumo"])}</p>
-            <p class="preco"><small>a partir de</small> <strong>R$ {s["preco"]}</strong></p>
-            <p class="plano__prazo">{ic("relogio", "ic ic--p")} Prazo: {e(s["prazo"])}</p>
-            {lista_check(s["inclui"][:4])}
+            {lista_seta(s["inclui"][:4])}
             <details class="plano__mais">
-              <summary>Saiba mais {ic("mais", "ic ic--p")}</summary>
+              <summary>Saiba mais <span>+</span></summary>
               <p><strong>Para quem é:</strong> {e(s["para_quem"][0])}.</p>
               <p>{e(s["nao_e"])}</p>
             </details>
+            <div class="plano__rodape"><span>{e(s["prazo"][0].upper() + s["prazo"][1:])}</span><strong>a partir de R$ {s["preco"]}</strong></div>
             <div class="plano__acoes">
-              <a class="btn btn--p" href="/servicos/{s["slug"]}/">Ver plano {ic("seta")}</a>
-              <a class="btn btn--t" href="{wa(f"Olá Gustavo, vi seu site e quero um orçamento de {s['nome'].lower()}.")}" target="_blank" rel="noopener">Quero este</a>
+              <a class="btn btn--escuro" href="{wa(f"Olá Gustavo, vi seu site e quero um orçamento de {s['nome'].lower()}.")}" target="_blank" rel="noopener">Quero {"um" if s["slug"] == "sistema-sob-medida" else "uma" if s["slug"] == "landing-page" else "um"} {e(s["nome"].lower())}</a>
+              <a class="btn btn--linha" href="/servicos/{s["slug"]}/">Ver detalhes {ic("seta")}</a>
             </div>
           </article>'''
 
 
-def cartao_projeto(p, grande=False):
-    return f'''<a class="projeto{' projeto--grande' if grande else ''} revela" href="/projetos/{p["slug"]}/">
-            <span class="projeto__img"><img src="{p["capa"]}" width="1600" height="1000" alt="{e("Tela do projeto " + p["nome"])}" loading="lazy"></span>
-            <span class="projeto__corpo">
-              <span class="projeto__tag">{e(p["tag"])}</span>
-              <span class="projeto__nome">{e(p["nome"])}</span>
-              <span class="projeto__resumo">{e(p["resumo"])}</span>
-              <span class="projeto__link">Ver case {ic("seta")}</span>
-            </span>
-          </a>'''
+def navegador(img, url, larg=1600, alt_=1000, alt=''):
+    return (f'<span class="navegador"><span class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>{e(url)}</span></span>'
+            f'<img src="{img}" width="{larg}" height="{alt_}" alt="{e(alt)}" loading="lazy"></span>')
+
+
+def endereco_vitrine(p):
+    """Texto da barra do navegador na vitrine (sem expor repositórios privados)."""
+    if p['site']:
+        return p['site'].replace('https://', '')
+    return {'porto-rural': 'Porto Rural · sistema interno', 'uivo': 'Uivo · painel de monitoramento'}.get(p['slug'], p['nome'])
+
+
+def cartao_projeto(p, largo=False):
+    url = endereco_vitrine(p)
+    tipo, segmento = p['tag'].split(' · ')
+    chips = f'<span class="chip">{e(tipo)}</span><span class="chip chip--suave">{e(segmento)}</span>'
+    acoes = f'<a class="btn btn--escuro btn--pq" href="/projetos/{p["slug"]}/">Ver o case completo {ic("seta")}</a>'
+    if p['site']:
+        acoes += f'<a class="link" href="{p["site"]}" target="_blank" rel="noopener">Visitar o site {ic("externo", "ic ic--p")}</a>'
+    elif p['codigo']:
+        acoes += f'<a class="link" href="{p["codigo"]}" target="_blank" rel="noopener">Ver o código {ic("externo", "ic ic--p")}</a>'
+    return f'''<article class="projeto{' projeto--largo' if largo else ''} revela">
+            <div class="projeto__vitrine">{navegador(p["capa"], url, alt="Tela do projeto " + p["nome"])}</div>
+            <div class="projeto__corpo">
+              <p class="chips">{chips}</p>
+              <h3 class="projeto__nome">{e(p["nome"])}</h3>
+              <p class="projeto__resumo">{e(p["resumo"])}</p>
+              <ul class="projeto__stack">{''.join(f'<li>{e(t)}</li>' for t in p['stack'][:4])}</ul>
+              <div class="projeto__acoes">{acoes}</div>
+            </div>
+          </article>'''
 
 
 # ─── Páginas ─────────────────────────────────────────────────────────────
 def pagina_inicio():
     rk = PROJ['rodokarlla']
-    diferenciais = ''.join(f'<li class="dif revela">{ic(i, "ic dif__icone")}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in DIFERENCIAIS)
-    para_quem = ''.join(
-        f'<a class="perfil revela" href="/servicos/{s}/">{ic(i, "ic perfil__icone")}<h3>{e(t)}</h3><p>{e(d)}</p><span class="perfil__link">{e(SERV[s]["nome"])} {ic("seta")}</span></a>'
+    difs = ''.join(f'<li class="cartao dif revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in DIFERENCIAIS)
+    perfis = ''.join(
+        f'<li class="perfil revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p><a class="link" href="/servicos/{s}/">Ver plano {e(SERV[s]["nome"])} {ic("seta", "ic ic--p")}</a></li>'
         for i, t, d, s in PARA_QUEM)
     planos = '\n          '.join(cartao_plano(s) for s in SERVICOS)
-    projetos = '\n          '.join(cartao_projeto(p, i == 0) for i, p in enumerate(PROJETOS))
-    faq_top = [FAQ[0][1][0], FAQ[1][1][0], FAQ[2][1][0], FAQ[2][1][1]]
+    projetos = '\n          '.join(cartao_projeto(p, i == 2) for i, p in enumerate(PROJETOS))
+    faq_top = [FAQ[0][1][0], FAQ[0][1][1], FAQ[1][1][0], FAQ[2][1][0], FAQ[2][1][1], FAQ[1][1][2]]
     return head('Gustavo Martins — Sites, landing pages e sistemas sob medida',
-                'Sites que trazem clientes, landing pages e sistemas sob medida, com preço fechado, 90 dias de garantia e monitoramento 24h. Porto Nacional/TO, para todo o Brasil.',
+                'Sites que trazem clientes, landing pages e sistemas sob medida, com preço fechado, 90 dias de garantia e monitoramento. Porto Nacional/TO, para todo o Brasil.',
                 'inicio') + header() + f'''
     <section class="capa">
       <div class="c capa__grade">
         <div class="capa__texto">
-          <p class="selo-agenda"><i></i> Agenda aberta para novos projetos</p>
-          <h1 class="capa__titulo">Sites e sistemas que fazem o seu negócio <em>vender mais</em>.</h1>
-          <p class="capa__lead">Eu sou o Gustavo. Crio sites, landing pages e sistemas sob medida, com preço fechado, e deixo tudo monitorado depois da entrega.</p>
+          <h1 class="capa__titulo">Seu negócio merece um site que <em>trabalha por ele</em>.</h1>
+          <p class="capa__lead">Sites, landing pages e sistemas sob medida, com preço fechado antes de começar e monitoramento depois da entrega.</p>
           <div class="acoes">
-            <a class="btn btn--p" href="{wa('Olá Gustavo, vi seu site e gostaria de um orçamento.')}" target="_blank" rel="noopener">{ic('whats')} Pedir orçamento</a>
-            <a class="btn btn--l" href="#servicos">Ver planos e preços</a>
+            <a class="btn btn--marca" href="{wa(WA_PADRAO)}" target="_blank" rel="noopener">Começar meu projeto {ic('seta')}</a>
           </div>
-          {lista_check(['Preço fechado antes de começar', 'Tudo no seu nome', '90 dias de garantia'], 'capa__fatos')}
         </div>
         <a class="vitrine" href="/projetos/rodokarlla/" aria-label="Ver o case da RODOKARLLA">
-          <span class="navegador"><span class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>rodokarlla.com.br</span></span>
-            <img src="{rk["capa"]}" width="1600" height="1000" alt="Site da RODOKARLLA, feito por Gustavo Martins" fetchpriority="high"></span>
+          {navegador(rk["capa"], "rodokarlla.com.br", alt="Site da RODOKARLLA, feito por Gustavo Martins")}
           <span class="celular-moldura" aria-hidden="true"><img src="/assets/img/projetos/rodokarlla-v2/celular.webp" width="390" height="844" alt=""></span>
-          <span class="vitrine__selo">{ic('check')}<span><strong>Site no ar</strong>monitorado pelo Uivo</span></span>
+          <span class="vitrine__selo"><i></i><span><strong>No ar e monitorado</strong>pelo Uivo, 24 horas</span></span>
         </a>
       </div>
     </section>
 
     <section class="secao" id="diferenciais">
       <div class="c">
-        {cabeca_secao('Por que comigo', 'O que muda trabalhando <em>comigo</em>.')}
-        <ul class="difs">{diferenciais}</ul>
+        {cabeca_secao('O que muda trabalhando <em>comigo</em>', 'Feito para quem tem um negócio: combinado por escrito, tudo no seu nome e atendimento de perto.', 'Diferenciais')}
+        <ul class="difs" data-trilho>{difs}</ul>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="para-quem">
+    <section class="secao secao--branca" id="para-quem">
       <div class="c">
-        {cabeca_secao('Para quem é', 'Qual destes é o <em>seu caso</em>?', 'Cada negócio precisa de uma coisa. Escolha o que mais parece com o seu e veja o plano.')}
-        <div class="perfis">{para_quem}</div>
+        {cabeca_secao('Para quem é o meu trabalho?', 'Se você precisa aparecer na internet de um jeito sério, eu construo.')}
+        <ul class="perfis">{perfis}</ul>
       </div>
     </section>
 
     <section class="secao" id="servicos">
       <div class="c">
-        {cabeca_secao('Serviços e preços', 'Escolha o ponto de partida. <em>O resto a gente ajusta.</em>', 'Valores de referência. O preço final vem numa proposta por escrito, depois de entender o seu projeto.')}
+        {cabeca_secao('O que eu construo', 'Escopo e preço definidos antes de começar.')}
         <div class="planos">
           {planos}
         </div>
-        <div class="manut revela">
-          <div>
-            <p class="rotulo">Depois dos 90 dias</p>
-            <h3>Manutenção e monitoramento mensal</h3>
-            <p>Hospedagem, backups, atualizações, pequenos ajustes e monitoramento 24h. Opcional, sem fidelidade.</p>
-          </div>
-          <div class="manut__lado">
-            <p class="preco"><small>a partir de</small> <strong>R$ {MANUTENCAO["preco"]}</strong><small>/mês</small></p>
-            <a class="btn btn--l btn--pq" href="/garantia/#manutencao">Ver detalhes {ic('seta')}</a>
-          </div>
+        <div class="faixa revela">
+          <p><strong>Depois da entrega:</strong> 90 dias de correção e de monitoramento inclusos. Depois, manutenção opcional a partir de R$ {MANUTENCAO["preco"]}/mês.</p>
+          <a class="link" href="/garantia/">Saiba mais {ic('seta', 'ic ic--p')}</a>
         </div>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="projetos">
+    <section class="secao secao--branca" id="como-funciona">
       <div class="c">
-        {cabeca_secao('Projetos', 'Não é só portfólio. <em>São projetos no ar.</em>')}
+        {cabeca_secao('Como funciona', 'Quatro etapas, do primeiro oi ao site no ar.', centro=False)}
+        {passos_html(PASSOS)}
+      </div>
+    </section>
+
+    <section class="secao" id="projetos">
+      <div class="c">
+        {cabeca_secao('Não é só portfólio. <br>São projetos <em>no ar</em>.', 'Sites e sistemas em uso de verdade, e o monitor que cuida de todos eles.', 'Projetos')}
         <div class="projetos">
           {projetos}
         </div>
       </div>
     </section>
 
-    <section class="secao" id="como-trabalho">
-      <div class="c">
-        {cabeca_secao('Como trabalho', 'Do primeiro oi ao <em>site no ar</em>.')}
-        {passos_html(PASSOS)}
-        <p class="nota revela">{ic('escudo', 'ic ic--p')} Todo projeto sai com 90 dias de correção sem custo e 90 dias de monitoramento 24h. <a href="/garantia/">Ver a garantia</a></p>
+    <section class="secao" id="duvidas">
+      <div class="c c--estreito">
+        {cabeca_secao('Perguntas frequentes')}
+        {faq_html(faq_top)}
+        <p class="centro mais-duvidas revela"><a class="link" href="/duvidas/">Ver todas as dúvidas {ic('seta', 'ic ic--p')}</a></p>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="duvidas">
-      <div class="c duvidas-grade">
-        <div>
-          {cabeca_secao('Dúvidas', 'Antes de você <em>perguntar</em>.')}
-          <a class="btn btn--l revela" href="/duvidas/">Ver todas as dúvidas {ic('seta')}</a>
-        </div>
-        <div class="revela">{faq_html(faq_top)}</div>
-      </div>
-    </section>
-
-    <section class="secao" id="sobre">
+    <section class="secao secao--branca" id="sobre">
       <div class="c sobre">
         <figure class="sobre__foto revela">
           <img src="/assets/img/sobre/gustavo.webp" width="640" height="800" alt="Gustavo Martins, desenvolvedor de software" loading="lazy">
         </figure>
         <div class="sobre__corpo revela">
-          <p class="rotulo">Quem faz</p>
-          <h2 class="cabeca__titulo">Gustavo Martins</h2>
-          <p class="sobre__cargo">Analista de sistemas · Porto Nacional/TO</p>
-          <p class="sobre__texto">Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar. Como gerente administrativo de uma loja agropecuária, criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
+          <h2 class="titulo">Gustavo Martins</h2>
+          <p class="sobre__cargo">Analista de sistemas · Desenvolvedor de sites e sistemas</p>
+          <p>Sou analista de sistemas formado pelo IFTO e pós-graduado em Análise e Projeto de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar.</p>
+          <p>Como gerente administrativo de uma loja agropecuária, criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
           <div class="sobre__colunas">
             <div>
               <h3 class="sobre__titulo">Trajetória</h3>
               <ol class="linha">
-                <li><span>2020 — hoje</span><strong>Desenvolvedor freelancer</strong>Sites, landing pages e sistemas para clientes</li>
-                <li><span>Hoje</span><strong>Gerente administrativo · Porto Rural</strong>Criei e mantenho o sistema da loja</li>
-                <li><span>2025</span><strong>DevOps Engineer · DIX Digital</strong>CI/CD, AWS e containers Docker</li>
-                <li><span>2022 — 2025</span><strong>Estágios no IFTO</strong>Desenvolvimento full stack e infraestrutura</li>
+                <li><span>2020 — hoje</span><strong>Desenvolvedor freelancer</strong></li>
+                <li><span>Hoje</span><strong>Gerente administrativo · Porto Rural</strong></li>
+                <li><span>2025</span><strong>DevOps Engineer · DIX Digital</strong></li>
+                <li><span>2022 — 2025</span><strong>Estágios no IFTO</strong></li>
               </ol>
             </div>
             <div>
               <h3 class="sobre__titulo">Formação</h3>
               <ol class="linha">
                 <li><span>2025 — 2026</span><strong>Pós em Análise e Projeto de Software</strong></li>
-                <li><span>2021 — 2024</span><strong>Bacharel em Sistemas de Informação</strong>IFTO · Porto Nacional</li>
-                <li><span>2018 — 2020</span><strong>Técnico em Informática para Internet</strong>IFTO · Porto Nacional</li>
+                <li><span>2021 — 2024</span><strong>Bacharel em Sistemas de Informação · IFTO</strong></li>
+                <li><span>2018 — 2020</span><strong>Técnico em Informática para Internet · IFTO</strong></li>
               </ol>
             </div>
           </div>
@@ -599,9 +607,9 @@ def pagina_inicio():
 def pagina_servico(s):
     caso = PROJ[s['caso']]
     outros = ''.join(
-        f'<a class="outro revela" href="/servicos/{o["slug"]}/">{ic(o["icone"], "ic outro__icone")}<span><strong>{e(o["nome"])}</strong><small>a partir de R$ {o["preco"]}</small></span>{ic("seta")}</a>'
+        f'<a class="outro revela" href="/servicos/{o["slug"]}/"><span><strong>{e(o["nome"])}</strong><small>a partir de R$ {o["preco"]} · {e(o["prazo"])}</small></span>{ic("seta")}</a>'
         for o in SERVICOS if o['slug'] != s['slug'])
-    tecnico = ''.join(f'<li class="tec revela">{ic(i, "ic tec__icone")}<h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in s['tecnico'])
+    tecnico = ''.join(f'<li class="cartao tec revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in s['tecnico'])
     msg = f"Olá Gustavo, vi a página de {s['nome'].lower()} e quero um orçamento."
     return head(f'{s["nome"]} — Gustavo Martins',
                 f'{s["nome"]} a partir de R$ {s["preco"]}: {s["resumo"]} Preço fechado, 90 dias de garantia e monitoramento.',
@@ -610,104 +618,103 @@ def pagina_servico(s):
       <div class="c pag-topo__grade">
         <div>
           {trilha(('Serviços', '/#servicos'), (s['nome'], None))}
-          <p class="rotulo">{ic(s['icone'], 'ic ic--p')} {e(s['tag'])}</p>
+          <p class="rotulo">{e(s['tag'])}</p>
           <h1 class="pag-topo__titulo">{e(s['nome'])}</h1>
           <p class="pag-topo__lead">{e(s['lead'])}</p>
         </div>
         <aside class="caixa-preco">
-          <p class="preco"><small>a partir de</small> <strong>R$ {s['preco']}</strong></p>
+          <p class="caixa-preco__valor"><small>a partir de</small> R$ {s['preco']}</p>
           <p class="caixa-preco__linha">{ic('relogio', 'ic ic--p')} Prazo: {e(s['prazo'])}</p>
           <p class="caixa-preco__linha">{ic('escudo', 'ic ic--p')} 90 dias de garantia + monitoramento</p>
-          <a class="btn btn--p" href="{wa(msg)}" target="_blank" rel="noopener">{ic('whats')} Quero um orçamento</a>
-          <a class="btn btn--t" href="#incluso">Ver o que está incluso</a>
+          <a class="btn btn--escuro" href="{wa(msg)}" target="_blank" rel="noopener">Quero um orçamento</a>
+          <a class="btn btn--linha" href="#incluso">Ver o que está incluso</a>
         </aside>
       </div>
     </section>
 
-    <section class="secao" id="visao-geral">
+    <section class="secao secao--branca" id="visao-geral">
       <div class="c duas">
         <div class="revela">
-          <p class="rotulo">Visão geral</p>
-          <h2 class="cabeca__titulo">Para quem <em>é</em>.</h2>
+          <h2 class="titulo titulo--p">Visão geral</h2>
+          <p class="mini">Para quem é</p>
           {lista_check(s['para_quem'])}
           <p class="aviso">{e(s['nao_e'])}</p>
         </div>
-        <div class="revela" id="incluso">
-          <p class="rotulo">O que está incluso</p>
-          <h2 class="cabeca__titulo">O que você <em>recebe</em>.</h2>
-          {lista_check(s['inclui'])}
+        <div class="cartao revela" id="incluso">
+          <h2 class="titulo titulo--p">O que está incluso</h2>
+          {lista_seta(s['inclui'])}
         </div>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="processo">
+    <section class="secao" id="processo">
       <div class="c">
-        {cabeca_secao('Como funciona', 'O processo, <em>passo a passo</em>.')}
+        {cabeca_secao('Como funciona o processo', centro=False)}
         {passos_html(s['processo'])}
       </div>
     </section>
 
-    <section class="secao" id="decisoes">
+    <section class="secao secao--branca" id="decisoes">
       <div class="c">
-        {cabeca_secao('Decisões técnicas', 'O que tem <em>por trás</em>.')}
+        {cabeca_secao('Decisões técnicas', 'O que tem por trás, explicado sem complicação.')}
         <ul class="tecs">{tecnico}</ul>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="garantia">
+    <section class="secao" id="garantia">
       <div class="c">
-        <div class="faixa-garantia revela">
-          {ic('escudo', 'ic faixa-garantia__icone')}
+        <div class="faixa faixa--grande revela">
+          <span class="icone">{ic('escudo')}</span>
           <div>
-            <h2>90 dias de garantia e de monitoramento</h2>
+            <h2 class="titulo titulo--p">Garantia de 90 dias</h2>
             <p>Qualquer erro é corrigido sem custo por 90 dias, e o site fica monitorado 24h nesse período. Código, domínio e acessos são seus.</p>
           </div>
-          <a class="btn btn--l btn--pq" href="/garantia/">Ver a garantia {ic('seta')}</a>
+          <a class="btn btn--linha btn--pq" href="/garantia/">Ver a garantia {ic('seta')}</a>
         </div>
       </div>
     </section>
 
-    <section class="secao" id="projeto-real">
+    <section class="secao secao--branca" id="projeto-real">
       <div class="c">
-        {cabeca_secao('Projeto real', 'Um projeto assim, <em>no ar</em>.')}
+        {cabeca_secao('Projeto real', 'Um projeto deste tipo, no ar.')}
         <div class="projetos projetos--um">{cartao_projeto(caso, True)}</div>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="duvidas-servico">
-      <div class="c duvidas-grade">
-        <div>{cabeca_secao('Dúvidas', 'Sobre <em>' + e(s['nome'].lower()) + '</em>.')}
-          <a class="btn btn--l revela" href="/duvidas/">Todas as dúvidas {ic('seta')}</a></div>
-        <div class="revela">{faq_html(s['faq'])}</div>
+    <section class="secao" id="duvidas-servico">
+      <div class="c c--estreito">
+        {cabeca_secao('Dúvidas sobre ' + e(s['nome'].lower()))}
+        {faq_html(s['faq'])}
       </div>
     </section>
 
-    <section class="secao" id="outros">
+    <section class="secao secao--branca" id="outros">
       <div class="c">
-        <p class="rotulo revela">Outros serviços</p>
+        {cabeca_secao('Outros serviços', centro=False)}
         <div class="outros">{outros}</div>
       </div>
     </section>
 
-''' + chamada_final(f'Pronto para começar a sua <em>{e(s["nome"].lower())}</em>?', msg=msg) + footer()
+''' + chamada_final('Pronto pra começar?', msg=msg, botao='Quero um orçamento') + footer()
 
 
 def pagina_projeto(p):
     def tela(nome, legenda, i):
         larg, alt = p['formato'] or (1600, 1000)
         return (f'<figure class="tela revela"><a href="/assets/img/projetos/{p["pasta"]}/{nome}.webp" target="_blank" rel="noopener">'
-                f'<img src="/assets/img/projetos/{p["pasta"]}/{nome}.webp" width="{larg}" height="{alt}" alt="{e(legenda)}" loading="{"eager" if i == 0 else "lazy"}"></a>'
+                f'<img src="/assets/img/projetos/{p["pasta"]}/{nome}.webp" width="{larg}" height="{alt}" alt="{e(legenda)}" loading="lazy"></a>'
                 f'<figcaption>{e(legenda)}</figcaption></figure>')
     telas = ''.join(tela(n, l, i) for i, (n, l) in enumerate(p['telas']))
     links = ''
     if p['site']:
-        links += f'<a class="btn btn--p btn--pq" href="{p["site"]}" target="_blank" rel="noopener">Visitar o site {ic("externo")}</a>'
+        links += f'<a class="btn btn--escuro btn--pq" href="{p["site"]}" target="_blank" rel="noopener">Visitar o site {ic("externo")}</a>'
     if p['codigo']:
-        links += f'<a class="btn btn--l btn--pq" href="{p["codigo"]}" target="_blank" rel="noopener">Ver o código {ic("externo")}</a>'
+        links += f'<a class="btn btn--linha btn--pq" href="{p["codigo"]}" target="_blank" rel="noopener">Ver o código {ic("externo")}</a>'
     servico = SERV.get(p['servico'])
-    ctaserv = (f'<a class="outro revela" href="/servicos/{servico["slug"]}/">{ic(servico["icone"], "ic outro__icone")}<span><strong>Quero um projeto assim</strong><small>{e(servico["nome"])} · a partir de R$ {servico["preco"]}</small></span>{ic("seta")}</a>'
+    ctaserv = (f'<a class="outro revela" href="/servicos/{servico["slug"]}/"><span><strong>Quero um projeto assim</strong><small>{e(servico["nome"])} · a partir de R$ {servico["preco"]}</small></span>{ic("seta")}</a>'
                if servico else '')
     outros = ''.join(cartao_projeto(o) for o in PROJETOS if o['slug'] != p['slug'])
+    url = endereco_vitrine(p)
     return head(f'{p["nome"]} — case · Gustavo Martins', p['resumo'], 'projeto') + header() + f'''
     <section class="pag-topo">
       <div class="c">
@@ -716,141 +723,131 @@ def pagina_projeto(p):
         <h1 class="pag-topo__titulo">{e(p['nome'])}</h1>
         <p class="pag-topo__lead">{e(p['resumo'])}</p>
         <div class="acoes">{links}</div>
-        <div class="case-capa revela"><img src="{p['capa']}" width="1600" height="1000" alt="{e('Tela principal do projeto ' + p['nome'])}" fetchpriority="high"></div>
+        <div class="case-capa revela">{navegador(p['capa'], url, alt='Tela principal do projeto ' + p['nome'])}</div>
       </div>
     </section>
 
-    <section class="secao" id="desafio">
+    <section class="secao secao--branca" id="desafio">
       <div class="c duas">
-        <div class="revela"><p class="rotulo">O problema</p><h2 class="cabeca__titulo">O <em>desafio</em>.</h2><p class="prosa">{e(p['desafio'])}</p></div>
-        <div class="revela"><p class="rotulo">A solução</p><h2 class="cabeca__titulo">O que eu <em>fiz</em>.</h2><p class="prosa">{e(p['solucao'])}</p></div>
+        <div class="revela"><h2 class="titulo titulo--p">O problema</h2><p class="prosa">{e(p['desafio'])}</p></div>
+        <div class="revela"><h2 class="titulo titulo--p">A solução</h2><p class="prosa">{e(p['solucao'])}</p></div>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="como-funciona">
+    <section class="secao" id="como-funciona">
       <div class="c">
-        {cabeca_secao('Como funciona', 'Na <em>prática</em>.')}
+        {cabeca_secao('Como funciona', centro=False)}
         {passos_html(p['passos'])}
       </div>
     </section>
 
-    <section class="secao" id="telas">
+    <section class="secao secao--branca" id="telas">
       <div class="c">
-        {cabeca_secao('Telas', 'Por <em>dentro</em>.', 'Clique numa tela para ver em tamanho real.')}
+        {cabeca_secao('Por dentro', 'Clique numa tela para ver em tamanho real.')}
         <div class="telas{' telas--livre' if not p['formato'] else ''}">{telas}</div>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="tecnico">
+    <section class="secao" id="tecnico">
       <div class="c duas">
-        <div class="revela"><p class="rotulo">Decisões técnicas</p><h2 class="cabeca__titulo">Do código <em>à produção</em>.</h2>{lista_check(p['decisoes'])}</div>
-        <div class="revela"><p class="rotulo">Tecnologias</p><ul class="stack">{''.join(f'<li>{e(t)}</li>' for t in p['stack'])}</ul>
-          <p class="rotulo rotulo--espaco">Resultado</p><p class="prosa">{e(p['resultado'])}</p></div>
+        <div class="revela"><h2 class="titulo titulo--p">Do código à produção</h2>{lista_check(p['decisoes'])}</div>
+        <div class="cartao revela"><p class="mini">Tecnologias</p><ul class="stack">{''.join(f'<li>{e(t)}</li>' for t in p['stack'])}</ul>
+          <p class="mini mini--espaco">Resultado</p><p class="prosa">{e(p['resultado'])}</p></div>
       </div>
     </section>
 
-    <section class="secao" id="mais">
+    <section class="secao secao--branca" id="mais">
       <div class="c">
         {('<div class="outros outros--um">' + ctaserv + '</div>') if ctaserv else ''}
-        <p class="rotulo revela rotulo--espaco">Outros projetos</p>
-        <div class="projetos projetos--dois">{outros}</div>
+        {cabeca_secao('Outros projetos', centro=False)}
+        <div class="projetos">{outros}</div>
       </div>
     </section>
 
-''' + chamada_final('Quer algo assim para o <em>seu negócio</em>?') + footer()
+''' + chamada_final('Quer algo assim para o seu negócio?') + footer()
 
 
 def pagina_garantia():
-    porTipo = ''.join(f'<li class="tec revela">{ic(s["icone"], "ic tec__icone")}<h3>{e(s["nome"])}</h3><p>90 dias de correção e de monitoramento a partir da publicação.</p><a class="perfil__link" href="/servicos/{s["slug"]}/">Ver plano {ic("seta")}</a></li>' for s in SERVICOS)
+    por_tipo = ''.join(f'<li class="cartao tec revela"><h3>{e(s["nome"])}</h3><p>90 dias de correção e de monitoramento a partir da publicação.</p><a class="link" href="/servicos/{s["slug"]}/">Ver plano {ic("seta", "ic ic--p")}</a></li>' for s in SERVICOS)
     return head('Garantia de 90 dias — Gustavo Martins',
                 '90 dias de correção sem custo e 90 dias de monitoramento 24h em todo projeto. Código, domínio e acessos no seu nome.',
                 'garantia') + header() + f'''
-    <section class="pag-topo">
-      <div class="c">
+    <section class="pag-topo pag-topo--centro">
+      <div class="c c--estreito">
         {trilha(('Garantia', None))}
-        <p class="rotulo">{ic('escudo', 'ic ic--p')} Garantia</p>
-        <h1 class="pag-topo__titulo">90 dias de garantia e de monitoramento.</h1>
+        <h1 class="pag-topo__titulo">Garantia de 90 dias</h1>
         <p class="pag-topo__lead">Entregar é metade do trabalho. Por 90 dias depois da publicação, eu corrijo qualquer erro sem custo e o seu site fica vigiado 24 horas por dia.</p>
       </div>
     </section>
 
-    <section class="secao" id="pilares">
+    <section class="secao secao--branca" id="pilares">
       <div class="c">
-        <ul class="difs">
-          <li class="dif revela">{ic('engrenagem', 'ic dif__icone')}<h3>Correção sem custo</h3><p>Algo que deveria funcionar e não funciona? Eu corrijo, sem cobrar, por 90 dias.</p></li>
-          <li class="dif revela">{ic('radar', 'ic dif__icone')}<h3>Monitoramento 24h</h3><p>O Uivo confere o site a cada minuto. Se cair, eu fico sabendo antes de você.</p></li>
-          <li class="dif revela">{ic('relogio', 'ic dif__icone')}<h3>Resposta em até 24h</h3><p>Você me avisa pelo WhatsApp e recebe o diagnóstico em até 24 horas.</p></li>
-          <li class="dif revela">{ic('chave', 'ic dif__icone')}<h3>Tudo é seu</h3><p>Código, domínio, hospedagem e acessos ficam no seu nome, com ou sem garantia.</p></li>
+        <ul class="difs difs--fixo">
+          <li class="cartao dif revela"><span class="icone">{ic('engrenagem')}</span><h3>Correção sem custo</h3><p>Algo que deveria funcionar e não funciona? Eu corrijo, sem cobrar, por 90 dias.</p></li>
+          <li class="cartao dif revela"><span class="icone">{ic('radar')}</span><h3>Monitoramento 24h</h3><p>O Uivo confere o site a cada minuto. Se cair, eu fico sabendo antes de você.</p></li>
+          <li class="cartao dif revela"><span class="icone">{ic('relogio')}</span><h3>Resposta em até 24h</h3><p>Você me avisa pelo WhatsApp e recebe o diagnóstico em até 24 horas.</p></li>
+          <li class="cartao dif revela"><span class="icone">{ic('chave')}</span><h3>Tudo é seu</h3><p>Código, domínio, hospedagem e acessos ficam no seu nome, com ou sem garantia.</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="secao secao--alt" id="cobertura">
+    <section class="secao" id="cobertura">
       <div class="c duas">
-        <div class="revela"><p class="rotulo">Está coberto</p><h2 class="cabeca__titulo">O que a garantia <em>cobre</em>.</h2>
+        <div class="cartao revela"><h2 class="titulo titulo--p">O que está coberto</h2>
           {lista_check(['Erros e falhas no que foi entregue', 'Botões, formulários e links que não funcionam', 'Problemas de exibição no celular ou em navegadores atuais', 'Queda ou lentidão causada pelo código entregue', 'Ajustes pequenos de texto combinados na entrega'])}</div>
-        <div class="revela"><p class="rotulo">Não está coberto</p><h2 class="cabeca__titulo">O que fica <em>de fora</em>.</h2>
+        <div class="cartao revela"><h2 class="titulo titulo--p">O que não está coberto</h2>
           {lista_check(['Funcionalidades novas ou páginas a mais (viram um orçamento)', 'Mudanças feitas por terceiros no código ou no painel', 'Conteúdo novo (textos, fotos e produtos) depois da entrega', 'Custos de domínio, hospedagem e serviços de terceiros'], 'checks checks--x')}</div>
       </div>
     </section>
 
-    <section class="secao" id="como-acionar">
+    <section class="secao secao--branca" id="como-acionar">
       <div class="c">
-        {cabeca_secao('Como acionar', 'Simples <em>assim</em>.')}
+        {cabeca_secao('Como acionar', centro=False)}
         {passos_html([('Me avise', 'Mande pelo WhatsApp o que aconteceu, com um print se possível.'), ('Diagnóstico em até 24h', 'Eu confiro, explico a causa e digo o prazo da correção.'), ('Correção no ar', 'Corrijo, publico e te aviso. Sem custo, dentro dos 90 dias.')])}
       </div>
     </section>
 
-    <section class="secao secao--alt" id="manutencao">
+    <section class="secao" id="manutencao">
       <div class="c duas">
         <div class="revela">
           <p class="rotulo">Depois dos 90 dias</p>
-          <h2 class="cabeca__titulo">Manutenção e <em>monitoramento</em> mensal.</h2>
+          <h2 class="titulo titulo--p">Manutenção mensal</h2>
           <p class="prosa">Quando a garantia termina, você escolhe: segue por conta própria (está tudo no seu nome) ou continua comigo no plano mensal, sem fidelidade.</p>
-          <p class="preco preco--grande"><small>a partir de</small> <strong>R$ {MANUTENCAO['preco']}</strong><small>/mês</small></p>
-          <a class="btn btn--p" href="{wa('Olá Gustavo, quero saber mais sobre o plano de manutenção.')}" target="_blank" rel="noopener">{ic('whats')} Quero o plano mensal</a>
+          <p class="caixa-preco__valor"><small>a partir de</small> R$ {MANUTENCAO['preco']}<small>/mês</small></p>
+          <a class="btn btn--escuro" href="{wa('Olá Gustavo, quero saber mais sobre o plano de manutenção.')}" target="_blank" rel="noopener">Quero o plano mensal</a>
         </div>
-        <div class="revela"><p class="rotulo">O que inclui</p>{lista_check(MANUTENCAO['itens'])}</div>
+        <div class="cartao revela"><p class="mini">O que inclui</p>{lista_seta(MANUTENCAO['itens'])}</div>
       </div>
     </section>
 
-    <section class="secao" id="por-tipo">
+    <section class="secao secao--branca" id="por-tipo">
       <div class="c">
-        {cabeca_secao('Por tipo de projeto', 'Vale para <em>todos</em>.')}
-        <ul class="tecs">{porTipo}</ul>
+        {cabeca_secao('Por tipo de projeto', 'A garantia vale para todos.')}
+        <ul class="tecs">{por_tipo}</ul>
       </div>
     </section>
 
-''' + chamada_final('Ficou alguma <em>dúvida</em>?', 'Me chame no WhatsApp e eu explico como a garantia funciona no seu caso.', 'Olá Gustavo, tenho uma dúvida sobre a garantia.') + footer()
+''' + chamada_final('Ficou alguma dúvida?', 'Me chame no WhatsApp e eu explico como a garantia funciona no seu caso.', 'Olá Gustavo, tenho uma dúvida sobre a garantia.', 'Falar no WhatsApp') + footer()
 
 
 def pagina_duvidas():
-    grupos = ''.join(f'<div class="grupo revela"><h2 class="grupo__titulo">{e(g)}</h2>{faq_html(qs, False)}</div>' for g, qs in FAQ)
+    grupos = ''.join(f'<div class="grupo"><h2 class="mini">{e(g)}</h2>{faq_html(qs)}</div>' for g, qs in FAQ)
     return head('Dúvidas frequentes — Gustavo Martins',
                 'Preço, pagamento, prazo, garantia e o que acontece depois da entrega: as dúvidas mais comuns sobre sites e sistemas sob medida.',
                 'duvidas') + header() + f'''
-    <section class="pag-topo">
-      <div class="c">
+    <section class="pag-topo pag-topo--centro">
+      <div class="c c--estreito">
         {trilha(('Dúvidas', None))}
-        <p class="rotulo">Dúvidas frequentes</p>
-        <h1 class="pag-topo__titulo">Antes de você perguntar.</h1>
+        <h1 class="pag-topo__titulo">Perguntas frequentes</h1>
         <p class="pag-topo__lead">As perguntas que eu mais recebo, separadas por assunto. Não achou a sua? Me chame no WhatsApp.</p>
       </div>
     </section>
 
     <section class="secao secao--cola">
-      <div class="c duvidas-pag">
-        <div class="grupos">{grupos}</div>
-        <aside class="ajuda revela">
-          {ic('whats', 'ic ajuda__icone')}
-          <h2>Não achou a sua dúvida?</h2>
-          <p>Fale direto comigo pelo WhatsApp. Respondo no mesmo dia.</p>
-          <a class="btn btn--p" href="{wa('Olá Gustavo, tenho uma dúvida.')}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
-        </aside>
-      </div>
+      <div class="c c--estreito grupos">{grupos}</div>
     </section>
 
-''' + chamada_final() + footer()
+''' + chamada_final('Não achou a sua dúvida?', 'Fale direto comigo pelo WhatsApp. Respondo no mesmo dia.', 'Olá Gustavo, tenho uma dúvida.', 'Perguntar no WhatsApp') + footer()
 
 
 def gravar(caminho, html):
