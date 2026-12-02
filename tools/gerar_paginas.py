@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261128b'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261202c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
@@ -605,28 +605,11 @@ def pagina_inicio():
         </figure>
         <div class="sobre__corpo revela">
           <h2 class="titulo">Gustavo Martins</h2>
-          <p class="sobre__cargo">Analista de sistemas · Desenvolvedor de sites e sistemas</p>
-          <p>Sou analista de sistemas formado pelo IFTO e pós-graduado em Análise e Projeto de Software. Desde 2020 crio sites e sistemas, e também cuido da parte que ninguém vê: servidor, segurança, backups e o deploy que coloca tudo no ar.</p>
-          <p>Como gerente administrativo de uma loja agropecuária, criei o sistema que a equipe usa todos os dias. Por isso falo a língua de quem tem um negócio: antes do código, vem o que faz você vender mais e perder menos tempo.</p>
-          <div class="sobre__colunas">
-            <div>
-              <h3 class="sobre__titulo">Trajetória</h3>
-              <ol class="linha">
-                <li><span>2020 — hoje</span><strong>Desenvolvedor freelancer</strong></li>
-                <li><span>Hoje</span><strong>Gerente administrativo · Porto Rural</strong></li>
-                <li><span>2025</span><strong>DevOps Engineer · DIX Digital</strong></li>
-                <li><span>2022 — 2025</span><strong>Estágios no IFTO</strong></li>
-              </ol>
-            </div>
-            <div>
-              <h3 class="sobre__titulo">Formação</h3>
-              <ol class="linha">
-                <li><span>2025 — 2026</span><strong>Pós em Análise e Projeto de Software</strong></li>
-                <li><span>2021 — 2024</span><strong>Bacharel em Sistemas de Informação · IFTO</strong></li>
-                <li><span>2018 — 2020</span><strong>Técnico em Informática para Internet · IFTO</strong></li>
-              </ol>
-            </div>
-          </div>
+          <p class="sobre__cargo">Desenvolvedor Fullstack &amp; DevOps</p>
+          <p>Sou Gustavo Martins, <strong>analista de sistemas formado pelo IFTO</strong>, pós-graduado em Análise e Projeto de Software e <strong>desenvolvedor de software desde 2020</strong>.</p>
+          <p>Meu trabalho é transformar a necessidade do seu negócio em <strong>um site ou sistema que funciona no dia a dia</strong>, de landing pages a sistemas sob medida. Já desenvolvi aplicações com <strong>pagamento via Pix</strong>, <strong>integração com WhatsApp</strong>, autenticação, painéis administrativos, <strong>integrações com IA</strong> e infraestrutura própria.</p>
+          <p>No desenvolvimento, trabalho principalmente com <strong>PHP/Laravel</strong> e <strong>TypeScript</strong> (React e Node.js), com bancos MySQL e PostgreSQL. Acompanho o projeto <strong>do código ao servidor</strong>, com Docker, Linux, Nginx, CI/CD no GitHub Actions, monitoramento e backups.</p>
+          <p>Mantenho o <a href="/projetos/uivo/">Uivo</a>, monitor de sites de código aberto, e o <a href="/projetos/porto-rural/">sistema de gestão da Porto Rural</a>, usado todos os dias pela equipe da loja.</p>
           <p class="sobre__links"><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {ic('externo', 'ic ic--p')}</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub {ic('externo', 'ic ic--p')}</a></p>
         </div>
       </div>
