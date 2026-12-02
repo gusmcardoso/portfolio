@@ -399,6 +399,13 @@ html:has(.janela[open]) { overflow: hidden; }
 @media (max-width: 700px) { .outros { grid-template-columns: 1fr; } }
 
 .case-capa { margin-top: clamp(32px, 5vw, 48px); }
+.thumb { display: block; overflow: hidden; border-radius: 14px; box-shadow: var(--sombra-forte); background: #1c1e17; }
+.thumb img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.janela__projeto .thumb { box-shadow: var(--sombra); }
+.janela__projeto:hover .thumb img { transform: scale(1.02); }
+.projeto__vitrine--thumb, .projeto--largo .projeto__vitrine--thumb { display: block; padding: 0; background: #1c1e17; }
+.projeto__vitrine--thumb .thumb { border-radius: 0; box-shadow: none; }
+.projeto:hover .projeto__vitrine--thumb .thumb img { transform: scale(1.02); }
 .telas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .tela a { display: block; overflow: hidden; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--branco); }
 .tela img { width: 100%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }

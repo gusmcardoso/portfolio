@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261202c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261202d'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
@@ -159,7 +159,7 @@ PROJETOS = [
     dict(
         slug='rodokarlla', nome='Rodokarlla', tag='Site institucional · Transportadora do agro', servico='site-institucional',
         resumo='Site novo para uma transportadora do agro: claro, direto e com o pedido de cotação a um toque.',
-        capa='/assets/img/projetos/rodokarlla-v2/01-inicio.webp',
+        capa='/assets/img/projetos/rodokarlla-v2/thumb.webp',
         site='https://rodokarlla.com.br', codigo='',  # repositório do tema é privado (cliente)
         desafio='A Rodokarlla agencia fretes, emite os documentos de transporte e leva cargas do agro, com matriz no Tocantins e filiais no Maranhão e no Piauí. A primeira versão do site apostava em efeitos visuais e em muitas seções. Com o uso, ficou claro que o cliente de uma transportadora quer outra coisa: saber rápido se a empresa atende a sua rota e como pedir uma cotação.',
         solucao='Refiz o tema do zero com outra lógica: menos coisa, mais clareza. Fundo claro, a frota real em destaque, os serviços e o "como trabalhamos" logo na página inicial e o botão "Pedir cotação" sempre à vista, abrindo o WhatsApp com origem, destino e carga já perguntados. Tudo continua editável pelo painel do WordPress.',
@@ -181,29 +181,32 @@ PROJETOS = [
     ),
     dict(
         slug='porto-rural', nome='Porto Rural', tag='Sistema sob medida · Agropecuária', servico='sistema-sob-medida',
-        resumo='Estoque, balcão e caixa num lugar só, para uma loja agropecuária com mais de 470 produtos.',
-        capa='/assets/img/projetos/porto-rural/01-dashboard.webp', site='', codigo='',
+        resumo='Estoque, PDV, caixa e fiado num lugar só, para uma loja agropecuária com mais de 470 produtos.',
+        capa='/assets/img/projetos/porto-rural/thumb.webp', site='', codigo='',
         desafio='Uma loja agropecuária vende de tudo: ração, arame, ferragens, veterinária e defensivos, em unidade, metro ou quilo. Controlar centenas de itens, saber o que está acabando, vender no balcão, fechar o caixa e dar entrada nas notas dos fornecedores era feito no papel e na memória.',
-        solucao='Um sistema feito dentro da loja, por quem vive a rotina do balcão. O estoque é alimentado pela própria NF-e do fornecedor, o PDV agiliza a venda e o caixa fecha com a conferência por forma de pagamento.',
-        passos=[('Entrada pela nota', 'A NF-e do fornecedor (XML ou consulta na SEFAZ) alimenta o estoque, com custo e NCM.'),
-                ('Venda no balcão', 'PDV com busca rápida, fila de pedidos e desconto.'),
-                ('Caixa conferido', 'Fundo de troco, suprimento, sangria e fechamento por forma de pagamento.'),
-                ('Compras na hora certa', 'Alerta de estoque baixo e lista de falta para pedir cotação.')],
-        telas=[('01-dashboard', 'Painel com indicadores e alerta de estoque baixo'), ('02-produtos', 'Produtos com custo, preço e margem'),
-               ('05-pdv', 'PDV do balcão'), ('06-controle-de-caixa', 'Controle de caixa'),
-               ('07-notas-fiscais', 'Notas fiscais dos fornecedores'), ('09-importar-nfe', 'Importação de NF-e por XML ou SEFAZ')],
+        solucao='Um sistema feito dentro da loja, por quem vive a rotina do balcão. O PDV aceita leitor de código de barras e venda a granel, o pagamento pode ser dividido ou fiado, o caixa fecha com a contagem das cédulas e o estoque é alimentado pela própria NF-e do fornecedor.',
+        passos=[('Venda no balcão', 'PDV com leitor de código de barras, venda a granel e por metro, desconto e atalhos de teclado.'),
+                ('Pagamento do jeito do cliente', 'Dividido em várias formas, troco automático e fiado com limite de crédito e cobrança pelo WhatsApp.'),
+                ('Caixa conferido', 'Abertura, sangria, suprimento e fechamento com contagem de cédulas, por operador.'),
+                ('Estoque e compras', 'Entrada pela NF-e do fornecedor, kardex de cada produto, lista de falta e contas a pagar.')],
+        telas=[('01-painel', 'Painel com vendas do dia, gráfico e pendências'), ('02-pdv', 'PDV do balcão com leitor de código de barras'),
+               ('03-pagamento', 'Pagamento dividido, com troco e fiado'), ('04-controle-de-caixa', 'Controle de caixa por operador'),
+               ('06-clientes', 'Clientes, fiado e cobrança pelo WhatsApp'), ('07-produtos', 'Produtos com custo, preço e margem'),
+               ('09-relatorios', 'Relatórios de faturamento, lucro e formas de pagamento'), ('08-orcamentos', 'Orçamentos que viram venda no PDV'),
+               ('10-contas-a-pagar', 'Contas a pagar com vencimentos'), ('05-vendas', 'Histórico de vendas com reimpressão e cancelamento'),
+               ('12-modo-escuro', 'Modo escuro')],
         pasta='porto-rural', formato=(1600, 1000),
-        stack=['TypeScript', 'React', 'tRPC', 'Express', 'MySQL', 'Docker', 'GitHub Actions'],
-        decisoes=['Preço sempre validado no servidor, e custo nunca exposto em rotas públicas.',
-                  'Senhas com bcrypt, sessão em cookie HttpOnly e limite de tentativas no login.',
-                  'Imagem Docker enxuta, sem root, com healthcheck e pipeline de testes a cada envio.',
-                  'Auditoria de cada movimentação de estoque.'],
+        stack=['TypeScript', 'React', 'tRPC', 'Express', 'MySQL', 'Tailwind', 'Docker', 'GitHub Actions'],
+        decisoes=['Perfis de acesso: o operador de caixa vende e fecha o próprio caixa, sem ver custo nem relatórios.',
+                  'Preço, estoque, troco e limite de crédito calculados no servidor, em transação.',
+                  'Cada movimentação de estoque registra o usuário e o saldo, e cancelar uma venda devolve tudo.',
+                  'Imagem Docker enxuta, sem root, com testes automáticos das regras de venda a cada envio.'],
         resultado='Em uso todos os dias na loja. Também foi o projeto que me ensinou quando vale integrar com um ERP de mercado em vez de construir tudo.',
     ),
     dict(
         slug='uivo', nome='Uivo', tag='Produto próprio · Open source', servico='',
         resumo='O monitor que vigia os sites que eu entrego: se cair, eu fico sabendo antes do cliente.',
-        capa='/assets/img/projetos/uivo/capa.webp', site='', codigo='https://github.com/gusmcardoso/uivo',
+        capa='/assets/img/projetos/uivo/thumb.webp', site='', codigo='https://github.com/gusmcardoso/uivo',
         desafio='Entregar o site é metade do trabalho. A outra metade é garantir que ele continue no ar: certificado que vence, domínio que expira, servidor que fica lento. Esperar o cliente reclamar não é um plano.',
         solucao='Criei um monitor próprio, open source, que confere cada site a cada minuto e avisa na hora se algo sair do normal. É ele que está por trás dos 90 dias de monitoramento inclusos em todo projeto.',
         passos=[('Confere a cada minuto', 'Disponibilidade e tempo de resposta de cada site.'),
@@ -467,7 +470,7 @@ def janela_plano(s):
         <p class="mini">Benefícios</p>
         {lista_check(beneficios)}
         <p class="mini mini--espaco">Projeto real</p>
-        <a class="janela__projeto" href="/projetos/{caso["slug"]}/">{navegador(caso["capa"], endereco_vitrine(caso), alt="Tela do projeto " + caso["nome"])}</a>
+        <a class="janela__projeto" href="/projetos/{caso["slug"]}/">{thumb(caso["capa"], alt="Projeto " + caso["nome"])}</a>
         <p class="janela__nome">{e(tipo)} — {e(caso["nome"])}</p>
         <p class="janela__texto">{e(caso["resumo"])}</p>
         <div class="acoes">
@@ -480,6 +483,11 @@ def janela_plano(s):
         </div>
       </div>
     </dialog>'''
+
+
+def thumb(img, alt=''):
+    """Capa do projeto: a thumbnail já vem montada (marca, frase e telas), sem moldura."""
+    return f'<span class="thumb"><img src="{img}" width="1600" height="1000" alt="{e(alt)}" loading="lazy"></span>'
 
 
 def navegador(img, url, larg=1600, alt_=1000, alt=''):
@@ -504,7 +512,7 @@ def cartao_projeto(p, largo=False):
     elif p['codigo']:
         acoes += f'<a class="link" href="{p["codigo"]}" target="_blank" rel="noopener">Ver o código {ic("externo", "ic ic--p")}</a>'
     return f'''<article class="projeto{' projeto--largo' if largo else ''} revela">
-            <div class="projeto__vitrine">{navegador(p["capa"], url, alt="Tela do projeto " + p["nome"])}</div>
+            <div class="projeto__vitrine projeto__vitrine--thumb">{thumb(p["capa"], alt="Projeto " + p["nome"])}</div>
             <div class="projeto__corpo">
               <p class="chips">{chips}</p>
               <h3 class="projeto__nome">{e(p["nome"])}</h3>
@@ -737,7 +745,7 @@ def pagina_projeto(p):
         <h1 class="pag-topo__titulo">{e(p['nome'])}</h1>
         <p class="pag-topo__lead">{e(p['resumo'])}</p>
         <div class="acoes">{links}</div>
-        <div class="case-capa revela">{navegador(p['capa'], url, alt='Tela principal do projeto ' + p['nome'])}</div>
+        <div class="case-capa revela">{thumb(p['capa'], alt='Projeto ' + p['nome'])}</div>
       </div>
     </section>
 
