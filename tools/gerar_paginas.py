@@ -14,11 +14,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261211c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261211d'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
-TEL = '+5563984049968'
-TEL_TEXTO = '(63)&nbsp;98404&#8209;9968'  # espaço e hífen que não quebram (regra do html-validate)
 EMAIL = 'gmartinscardoso@proton.me'  # provisório, até ter o e-mail no domínio próprio
 LINKEDIN = 'https://www.linkedin.com/in/gustavomartinsc'
 GITHUB = 'https://github.com/gusmcardoso'
@@ -363,7 +361,6 @@ def chamada_final(titulo='Vamos tirar do papel?',
         <div class="acoes acoes--centro">
           <a class="btn btn--marca" href="{wa(msg)}" target="_blank" rel="noopener">{e(botao)} {ic('seta')}</a>
         </div>
-        <p class="contato-linha"><a href="mailto:{EMAIL}">{EMAIL}</a><span aria-hidden="true">·</span><a href="tel:{TEL}">{TEL_TEXTO}</a></p>
       </div>
     </section>
 '''
@@ -521,7 +518,7 @@ def cartao_projeto(p, largo=False):
               <h3 class="projeto__nome">{e(p["nome"])}</h3>
               <p class="projeto__resumo">{e(p["resumo"])}</p>
               <ul class="projeto__stack">{''.join(f'<li>{e(t)}</li>' for t in p['stack'][:4])}</ul>
-              <div class="projeto__acoes">{acoes}</div>
+              <div class="projeto__acoes{'' if (p['site'] or p['codigo']) else ' projeto__acoes--centro'}">{acoes}</div>
             </div>
           </article>'''
 
@@ -617,7 +614,7 @@ def pagina_inicio():
         <div class="sobre__corpo revela">
           <h2 class="titulo">Gustavo Martins</h2>
           <p class="sobre__cargo">Desenvolvedor Fullstack &amp; DevOps</p>
-          <p>Sou Gustavo Martins, <strong>analista de sistemas formado pelo IFTO</strong>, pós-graduado em Análise e Projeto de Software e <strong>desenvolvedor de software desde 2020</strong>.</p>
+          <p>Sou Gustavo Martins, <strong>analista de sistemas formado pelo IFTO</strong>, pós-graduado em Análise e Projeto de Software e <strong>desenvolvedor de software com ampla experiência</strong>.</p>
           <p>Meu trabalho é transformar a necessidade do seu negócio em <strong>um site ou sistema que funciona no dia a dia</strong>, de landing pages a sistemas sob medida. Já desenvolvi aplicações com <strong>pagamento via Pix</strong>, <strong>integração com WhatsApp</strong>, autenticação, painéis administrativos, <strong>integrações com IA</strong> e infraestrutura própria.</p>
           <p>No desenvolvimento, trabalho principalmente com <strong>PHP/Laravel</strong> e <strong>TypeScript</strong> (React e Node.js), com bancos MySQL e PostgreSQL. Acompanho o projeto <strong>do código ao servidor</strong>, com Docker, Linux, Nginx, CI/CD no GitHub Actions, monitoramento e backups.</p>
           <p>Mantenho o <a href="/projetos/uivo/">Uivo</a>, monitor de sites de código aberto, e o <a href="/projetos/porto-rural/">sistema de gestão da Porto Rural</a>, usado todos os dias pela equipe da loja.</p>
