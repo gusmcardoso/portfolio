@@ -21,8 +21,8 @@ EMAIL = 'gmartinscardoso@proton.me'  # provisório, até ter o e-mail no domíni
 LINKEDIN = 'https://www.linkedin.com/in/gustavomartinsc'
 GITHUB = 'https://github.com/gusmcardoso'
 SITE = 'https://www.gmsocial.com.br'  # domínio de produção (canonical, og:url, sitemap)
-STATUS = 'https://140-238-184-58.sslip.io/status'
-SELO = 'https://140-238-184-58.sslip.io/badge/2.svg'
+STATUS = 'https://status.gmsocial.com.br/status'
+SELO = 'https://status.gmsocial.com.br/badge/2.svg'
 
 # Script inline liberado pelo hash da CSP (vercel.json e docker/nginx.conf). Não mude sem recalcular.
 SCRIPT_NO_JS = "<script>document.documentElement.classList.remove('no-js');</script>"
