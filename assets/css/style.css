@@ -38,7 +38,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--topo-h) + 24px); }
 body {
-  margin: 0; background: var(--areia); color: var(--texto);
+  /* Textura fina de reboco sobre a areia (multiplicada), no lugar da cor chapada. */
+  margin: 0; background: var(--areia) url("/assets/img/capa/reboco.webp") repeat; background-blend-mode: multiply; color: var(--texto);
   font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.65;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
@@ -170,7 +171,24 @@ strong { font-weight: 600; color: var(--tinta); }
 }
 
 /* Capa --------------------------------------------------------------------- */
-.capa { padding: clamp(48px, 8vw, 104px) 0 clamp(64px, 9vw, 112px); }
+/* Sombras de folhas: abrem a página (capa e topo das internas) e fecham (chamada final).
+   A foto fica num ::before com máscara, e se dissolve na textura da página sem emenda. */
+.capa, .pag-topo, .secao--fim { position: relative; isolation: isolate; }
+.capa::before, .pag-topo::before, .secao--fim::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--folhas) var(--folhas-pos, center) / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.capa, .pag-topo { --folhas: url("/assets/img/capa/fundo-folhas.webp"); margin-top: calc(-1 * var(--topo-h)); }
+/* O fundo sobe por trás do topo (sticky e transparente) para não deixar emenda. */
+.capa { padding: calc(clamp(48px, 8vw, 104px) + var(--topo-h)) 0 clamp(64px, 9vw, 112px); }
+.secao--fim { --folhas: url("/assets/img/capa/fundo-folhas-esq.webp"); }
+.secao--fim::before { -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent); mask-image: linear-gradient(0deg, #000 60%, transparent); }
+@media (max-width: 760px) {
+  .capa, .pag-topo { --folhas: url("/assets/img/capa/fundo-folhas-sm.webp"); --folhas-pos: right top; }
+  .secao--fim { --folhas: url("/assets/img/capa/fundo-folhas-esq-sm.webp"); --folhas-pos: left top; }
+}
 .capa__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 72px); align-items: center; }
 .capa__titulo { font-size: clamp(2.3rem, 4.4vw, 3.1rem); line-height: 1.08; }
 .capa__lead { margin: 20px 0 30px; max-width: 42ch; color: var(--texto); font-size: 1.08rem; }
@@ -354,7 +372,7 @@ html:has(.janela[open]) { overflow: hidden; }
 @media (max-width: 760px) { .sobre { grid-template-columns: 1fr; } .sobre__foto { max-width: 260px; } }
 
 /* Páginas internas --------------------------------------------------------- */
-.pag-topo { padding: clamp(32px, 5vw, 56px) 0 clamp(48px, 6vw, 72px); }
+.pag-topo { padding: calc(clamp(32px, 5vw, 56px) + var(--topo-h)) 0 clamp(48px, 6vw, 72px); }
 .pag-topo--centro { text-align: center; }
 .pag-topo--centro .trilha { justify-content: center; }
 .pag-topo--centro .pag-topo__lead { margin-inline: auto; }

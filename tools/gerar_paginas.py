@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261202d'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261211c'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 TEL = '+5563984049968'
@@ -22,6 +22,7 @@ TEL_TEXTO = '(63)&nbsp;98404&#8209;9968'  # espaço e hífen que não quebram (r
 EMAIL = 'gmartinscardoso@proton.me'  # provisório, até ter o e-mail no domínio próprio
 LINKEDIN = 'https://www.linkedin.com/in/gustavomartinsc'
 GITHUB = 'https://github.com/gusmcardoso'
+SITE = 'https://www.gmsocial.com.br'  # domínio de produção (canonical, og:url, sitemap)
 STATUS = 'https://140-238-184-58.sslip.io/status'
 SELO = 'https://140-238-184-58.sslip.io/badge/2.svg'
 
@@ -163,11 +164,11 @@ PROJETOS = [
         site='https://rodokarlla.com.br', codigo='',  # repositório do tema é privado (cliente)
         desafio='A Rodokarlla agencia fretes, emite os documentos de transporte e leva cargas do agro, com matriz no Tocantins e filiais no Maranhão e no Piauí. A primeira versão do site apostava em efeitos visuais e em muitas seções. Com o uso, ficou claro que o cliente de uma transportadora quer outra coisa: saber rápido se a empresa atende a sua rota e como pedir uma cotação.',
         solucao='Refiz o tema do zero com outra lógica: menos coisa, mais clareza. Fundo claro, a frota real em destaque, os serviços e o "como trabalhamos" logo na página inicial e o botão "Pedir cotação" sempre à vista, abrindo o WhatsApp com origem, destino e carga já perguntados. Tudo continua editável pelo painel do WordPress.',
-        passos=[('Capa com a frota', 'Vídeo curto do caminhão da empresa, título direto e dois caminhos: cotação pelo WhatsApp ou ligação.'),
+        passos=[('Capa com a frota', 'Foto do caminhão da empresa na estrada, título direto e dois caminhos: cotação pelo WhatsApp ou ligação.'),
                 ('Serviços e processo', 'Os seis serviços e as quatro etapas de uma viagem, na mesma página.'),
                 ('Unidades no mapa', 'Os estados com unidade destacados, com CNPJ de cada uma.'),
                 ('Contato sem atrito', 'WhatsApp, telefones, e-mail e atendimento 24h em cartões claros.')],
-        telas=[('01-inicio', 'Capa com o vídeo da frota e o pedido de cotação'), ('02-servicos', 'Os serviços em uma grade limpa'),
+        telas=[('01-inicio', 'Capa com o caminhão na estrada e o pedido de cotação'), ('02-servicos', 'Os serviços em uma grade limpa'),
                ('03-como-trabalhamos', 'Como cada viagem é acompanhada'), ('04-unidades', 'Unidades no mapa, com CNPJ'),
                ('05-contato', 'Página de contato com os canais em cartões'), ('06-duvidas', 'Perguntas frequentes em página própria'),
                ('07-quem-somos', 'Quem somos, com a história da empresa')],
@@ -265,8 +266,8 @@ FAQ = [
 WA_PADRAO = 'Olá Gustavo, vi seu site e gostaria de começar um projeto.'
 
 
-def head(titulo, descricao, caminho):
-    url_og = '/assets/img/og-cover.png'
+def head(titulo, descricao, caminho, rota='/'):
+    url_og = f'{SITE}/assets/img/og-cover.jpg'
     return f'''<!doctype html>
 <html lang="pt-BR" class="no-js">
 
@@ -278,7 +279,9 @@ def head(titulo, descricao, caminho):
   <meta name="description" content="{e(descricao)}">
   <meta name="author" content="Gustavo Martins">
   <meta name="theme-color" content="#F6F4EE">
+  <link rel="canonical" href="{SITE}{rota}">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{SITE}{rota}">
   <meta property="og:title" content="{e(titulo)}">
   <meta property="og:description" content="{e(descricao)}">
   <meta property="og:locale" content="pt_BR">
@@ -635,7 +638,7 @@ def pagina_servico(s):
     msg = f"Olá Gustavo, vi a página de {s['nome'].lower()} e quero um orçamento."
     return head(f'{s["nome"]} — Gustavo Martins',
                 f'{s["nome"]} a partir de R$ {s["preco"]}: {s["resumo"]} Preço fechado, 90 dias de garantia e monitoramento.',
-                'servico') + header() + f'''
+                'servico', f'/servicos/{s["slug"]}/') + header() + f'''
     <section class="pag-topo">
       <div class="c pag-topo__grade">
         <div>
@@ -737,7 +740,7 @@ def pagina_projeto(p):
                if servico else '')
     outros = ''.join(cartao_projeto(o) for o in PROJETOS if o['slug'] != p['slug'])
     url = endereco_vitrine(p)
-    return head(f'{p["nome"]} — case · Gustavo Martins', p['resumo'], 'projeto') + header() + f'''
+    return head(f'{p["nome"]} — case · Gustavo Martins', p['resumo'], 'projeto', f'/projetos/{p["slug"]}/') + header() + f'''
     <section class="pag-topo">
       <div class="c">
         {trilha(('Projetos', '/#projetos'), (p['nome'], None))}
@@ -793,7 +796,7 @@ def pagina_garantia():
     por_tipo = ''.join(f'<li class="cartao tec revela"><h3>{e(s["nome"])}</h3><p>90 dias de correção e de monitoramento a partir da publicação.</p><a class="link" href="/servicos/{s["slug"]}/">Ver plano {ic("seta", "ic ic--p")}</a></li>' for s in SERVICOS)
     return head('Garantia de 90 dias — Gustavo Martins',
                 '90 dias de correção sem custo e 90 dias de monitoramento 24h em todo projeto. Código, domínio e acessos no seu nome.',
-                'garantia') + header() + f'''
+                'garantia', '/garantia/') + header() + f'''
     <section class="pag-topo pag-topo--centro">
       <div class="c c--estreito">
         {trilha(('Garantia', None))}
@@ -856,7 +859,7 @@ def pagina_duvidas():
     grupos = ''.join(f'<div class="grupo"><h2 class="mini">{e(g)}</h2>{faq_html(qs)}</div>' for g, qs in FAQ)
     return head('Dúvidas frequentes — Gustavo Martins',
                 'Preço, pagamento, prazo, garantia e o que acontece depois da entrega: as dúvidas mais comuns sobre sites e sistemas sob medida.',
-                'duvidas') + header() + f'''
+                'duvidas', '/duvidas/') + header() + f'''
     <section class="pag-topo pag-topo--centro">
       <div class="c c--estreito">
         {trilha(('Dúvidas', None))}
@@ -888,3 +891,7 @@ if __name__ == '__main__':
         gravar(f'projetos/{p["slug"]}/index.html', pagina_projeto(p))
     gravar('garantia/index.html', pagina_garantia())
     gravar('duvidas/index.html', pagina_duvidas())
+    rotas = ['/'] + [f'/servicos/{s["slug"]}/' for s in SERVICOS] + [f'/projetos/{p["slug"]}/' for p in PROJETOS] + ['/garantia/', '/duvidas/']
+    urls = ''.join(f'  <url><loc>{SITE}{r}</loc></url>\n' for r in rotas)
+    gravar('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    gravar('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

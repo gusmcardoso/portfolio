@@ -9,7 +9,7 @@ LABEL org.opencontainers.image.title="portfolio" \
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Só o que é público vai para a imagem (o resto é filtrado também pelo .dockerignore)
-COPY index.html /usr/share/nginx/html/
+COPY index.html robots.txt sitemap.xml /usr/share/nginx/html/
 COPY servicos/  /usr/share/nginx/html/servicos/
 COPY projetos/  /usr/share/nginx/html/projetos/
 COPY garantia/  /usr/share/nginx/html/garantia/
