@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSAO = '20261211d'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
+VERSAO = '20261223a'  # aumente ao mudar o CSS/JS, para o navegador baixar de novo
 
 WHATS = '5563984049968'
 EMAIL = 'gmartinscardoso@proton.me'  # provisório, até ter o e-mail no domínio próprio
@@ -278,9 +278,9 @@ SITE_LD = {'@type': 'WebSite', '@id': f'{SITE}/#site', 'name': 'gmsocial', 'url'
            'publisher': {'@id': ID_NEGOCIO}}
 
 
-def servico_ld(nome, rota, preco, area=None):
+def servico_ld(nome, rota, preco):
     return {'@type': 'Service', 'name': nome, 'url': SITE + rota, 'provider': {'@id': ID_NEGOCIO},
-            'areaServed': area or {'@type': 'Country', 'name': 'Brasil'},
+            'areaServed': {'@type': 'Country', 'name': 'Brasil'},
             'offers': {'@type': 'Offer', 'priceCurrency': 'BRL', 'url': SITE + rota,
                        'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': 'BRL', 'minPrice': int(preco.replace('.', ''))}}}
 
@@ -605,6 +605,10 @@ def pagina_inicio():
       <div class="c">
         {cabeca_secao('Para quem é o meu trabalho?', 'Se você precisa aparecer na internet de um jeito sério, eu construo.')}
         <ul class="perfis">{perfis}</ul>
+        <div class="faixa revela">
+          <p><strong>É de Porto Nacional?</strong> Eu também. Veja o que já fiz por aqui e o que incluo para empresas da cidade.</p>
+          <a class="link" href="{ROTA_LOCAL}">Ver a página da cidade {ic('seta', 'ic ic--p')}</a>
+        </div>
       </div>
     </section>
 
@@ -923,34 +927,29 @@ def pagina_porto_nacional():
     ]
     cartoes = ''.join(
         f'<li class="cartao tec revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
-        f'<a class="link" href="/servicos/{s}/">{e(SERV[s]["nome"])}, desde R$&nbsp;{SERV[s]["preco"]} {ic("seta", "ic ic--p")}</a></li>'
+        f'<a class="link" href="/servicos/{s}/">{e(SERV[s]["nome"].replace(" sob medida", ""))}, desde R$&nbsp;{SERV[s]["preco"]} {ic("seta", "ic ic--p")}</a></li>'
         for i, t, d, s in casos)
     faq = [
         ('Quanto custa um site em Porto Nacional?', f'Comigo, uma landing page começa em R$ {SERV["landing-page"]["preco"]} e um site institucional em R$ {SERV["site-institucional"]["preco"]}. Você recebe o preço fechado por escrito antes de começar.'),
         ('Já tenho Instagram. Preciso de site?', 'O Instagram funciona bem para quem já segue você. O site ajuda quem procura o serviço no Google e ainda não conhece a sua empresa. Um leva ao outro.'),
         ('Com o site, eu apareço no Google?', 'O site é entregue pronto para o Google ler, mas ninguém pode garantir a posição. Também vale cuidar do Perfil da Empresa no Google, com endereço, horário, fotos e o link certo.'),
+        ('O que entra no cuidado com a ficha do Google?', 'Uma arrumação feita na entrega: horário, contatos, endereço, as fotos que você enviar e o link do site. A confirmação de que a empresa é sua é feita pelo Google, com você, e o prazo é dele. Anúncios e respostas a avaliações não entram.'),
         ('Você atende outras cidades?', 'Sim. Moro em Porto Nacional e atendo o Brasil todo por WhatsApp e chamada de vídeo.'),
     ]
     msg = 'Olá Gustavo, tenho um negócio em Porto Nacional e quero um site.'
     return head('Criação de sites em Porto Nacional/TO | gmsocial',
-                f'Criação de sites em Porto Nacional/TO a partir de R$ {SERV["landing-page"]["preco"]}, com preço fechado, 90 dias de garantia e tudo no seu nome. Fale direto com quem faz.',
+                'Sites, landing pages e sistemas para empresas de Porto Nacional/TO, feitos por quem mora aqui. Preço fechado, 90 dias de garantia e sua ficha no Google em ordem.',
                 'porto-nacional', ROTA_LOCAL,
-                [servico_ld('Criação de sites em Porto Nacional', ROTA_LOCAL, SERV['landing-page']['preco'], {'@type': 'City', 'name': 'Porto Nacional'}),
-                 trilha_ld(('Criação de sites em Porto Nacional', ROTA_LOCAL))]) + header() + f'''
+                [trilha_ld(('Criação de sites em Porto Nacional', ROTA_LOCAL))]) + header() + f'''
     <section class="pag-topo">
-      <div class="c pag-topo__grade">
-        <div>
-          {trilha(('Criação de sites em Porto Nacional', None))}
-          <h1 class="pag-topo__titulo">Criação de sites em Porto Nacional</h1>
-          <p class="pag-topo__lead">Eu moro aqui e faço sites, landing pages e sistemas para empresas da cidade. Você fala direto com quem faz e sabe o preço antes de começar.</p>
+      <div class="c">
+        {trilha(('Criação de sites em Porto Nacional', None))}
+        <h1 class="pag-topo__titulo">Criação de sites em Porto Nacional</h1>
+        <p class="pag-topo__lead">Eu moro aqui e faço sites, landing pages e sistemas para empresas da cidade. Você fala direto com quem faz e sabe o preço antes de começar.</p>
+        <div class="acoes">
+          <a class="btn btn--marca" href="{wa(msg)}" target="_blank" rel="noopener">Conversar no WhatsApp {ic('seta')}</a>
+          <a class="btn btn--linha" href="#projetos-daqui">Ver projetos daqui</a>
         </div>
-        <aside class="caixa-preco">
-          <p class="caixa-preco__valor"><small>a partir de</small> R$ {SERV['landing-page']['preco']}</p>
-          <p class="caixa-preco__linha">{ic('relogio', 'ic ic--p')} Prazo: de 1 a 3 semanas</p>
-          <p class="caixa-preco__linha">{ic('escudo', 'ic ic--p')} 90 dias de garantia + monitoramento</p>
-          <a class="btn btn--escuro" href="{wa(msg)}" target="_blank" rel="noopener">Quero um orçamento</a>
-          <a class="btn btn--linha" href="#seu-caso">Ver as opções</a>
-        </aside>
       </div>
     </section>
 
@@ -972,6 +971,13 @@ def pagina_porto_nacional():
       <div class="c">
         {cabeca_secao('O que o seu negócio precisa?', 'Escolha pelo objetivo. Se não souber, me conte e eu digo.')}
         <ul class="tecs">{cartoes}</ul>
+        <div class="faixa faixa--grande revela" id="ficha-google">
+          <span class="icone">{ic('busca')}</span>
+          <div>
+            <h2 class="titulo titulo--p">Para empresas daqui, arrumo também a sua ficha no Google</h2>
+            <p>Em todo projeto de site ou landing page para uma empresa de Porto Nacional, eu confiro horário, telefone, endereço e fotos da sua ficha e coloco o link do site novo. Sem custo a mais. Você só precisa ter o acesso, e se não tiver eu mostro como pedir ao Google.</p>
+          </div>
+        </div>
       </div>
     </section>
 

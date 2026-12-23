@@ -291,6 +291,7 @@ html:has(.janela[open]) { overflow: hidden; }
 .plano__acoes .btn { width: 100%; }
 @media (max-width: 960px) { .planos { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } .plano { grid-row: auto; display: flex; flex-direction: column; } .plano__rodape, .plano__acoes { align-self: stretch; } }
 
+.perfis + .faixa, .tecs + .faixa { margin-top: 24px; }
 .faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 22px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--branco); color: var(--texto); font-size: 0.9rem; }
 .faixa--grande { gap: 20px 32px; padding: clamp(24px, 3vw, 32px); border-radius: var(--raio); box-shadow: var(--sombra); }
 .faixa--grande > div { flex: 1; min-width: 240px; }
