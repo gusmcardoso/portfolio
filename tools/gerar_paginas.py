@@ -657,11 +657,11 @@ def pagina_inicio():
         </figure>
         <div class="sobre__corpo revela">
           <h2 class="titulo">Gustavo Martins</h2>
-          <p class="sobre__cargo">Desenvolvedor Fullstack &amp; DevOps</p>
-          <p>Sou Gustavo Martins, <strong>analista de sistemas formado pelo IFTO</strong>, pós-graduado em Análise e Projeto de Software e <strong>desenvolvedor de software com ampla experiência</strong>.</p>
-          <p>Meu trabalho é transformar a necessidade do seu negócio em <strong>um site ou sistema que funciona no dia a dia</strong>, de landing pages a sistemas sob medida. Já desenvolvi aplicações com <strong>pagamento via Pix</strong>, <strong>integração com WhatsApp</strong>, autenticação, painéis administrativos, <strong>integrações com IA</strong> e infraestrutura própria.</p>
-          <p>No desenvolvimento, trabalho principalmente com <strong>PHP/Laravel</strong> e <strong>TypeScript</strong> (React e Node.js), com bancos MySQL e PostgreSQL. Acompanho o projeto <strong>do código ao servidor</strong>, com Docker, Linux, Nginx, CI/CD no GitHub Actions, monitoramento e backups.</p>
-          <p>Mantenho o <a href="/projetos/uivo/">Uivo</a>, monitor de sites de código aberto, e o <a href="/projetos/porto-rural/">sistema de gestão da Porto Rural</a>, usado todos os dias pela equipe da loja.</p>
+          <p class="sobre__cargo">Desenvolvedor PHP · Sites, sistemas e integrações</p>
+          <p>Desenvolvo para a web há <strong>5 anos</strong>, principalmente em <strong>PHP, com Laravel e Symfony</strong>. Sou formado em Sistemas de Informação pelo IFTO e pós-graduado em Análise e Projeto de Software.</p>
+          <p>Faço <strong>sites, sistemas sob medida e integrações</strong> para a rotina do seu negócio: pagamento via Pix, WhatsApp, painel administrativo, controle de estoque e caixa. Cuido do projeto inteiro, <strong>da primeira conversa ao servidor no ar</strong>, e dou suporte depois da entrega.</p>
+          <p>Já trabalhei em uma plataforma internacional com picos de <strong>mais de 6.000 usuários simultâneos</strong>, em equipe de língua inglesa, e atuei como DevOps no gerenciamento de <strong>cerca de 92 aplicações</strong>, com Docker, AWS e publicação automatizada.</p>
+          <p>Entre os meus projetos estão o <a href="/projetos/porto-rural/">sistema de gestão da Porto Rural</a>, feito para a operação real da loja, o <a href="/projetos/uivo/">Uivo</a>, monitor de sites de código aberto, e a <a href="https://github.com/gusmcardoso/nfe-api" target="_blank" rel="noopener">nfe-api</a>, que emite nota fiscal eletrônica no ambiente de testes da SEFAZ.</p>
           <p class="sobre__links"><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {ic('externo', 'ic ic--p')}</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub {ic('externo', 'ic ic--p')}</a></p>
         </div>
       </div>
