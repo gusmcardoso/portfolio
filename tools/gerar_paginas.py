@@ -653,7 +653,7 @@ def pagina_inicio():
     <section class="secao secao--branca" id="sobre">
       <div class="c sobre">
         <figure class="sobre__foto revela">
-          <img src="/assets/img/sobre/gustavo.webp" width="640" height="800" alt="Gustavo Martins, desenvolvedor de software" loading="lazy">
+          <img src="/assets/img/sobre/gustavo.webp?v=2" width="640" height="800" alt="Gustavo Martins, desenvolvedor de software" loading="lazy">
         </figure>
         <div class="sobre__corpo revela">
           <h2 class="titulo">Gustavo Martins</h2>
