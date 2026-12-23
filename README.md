@@ -4,7 +4,7 @@ Site de vendas de Gustavo Martins {gm}: sites, landing pages e sistemas sob medi
 É um site estático (HTML, CSS e JavaScript puros), empacotado em Docker e publicado por um pipeline de CI/CD.
 
 Páginas: início, `/servicos/{landing-page,site-institucional,sistema-sob-medida}/`,
-`/projetos/{rodokarlla,porto-rural,uivo}/`, `/garantia/` e `/duvidas/`.
+`/projetos/{rodokarlla,porto-rural,uivo}/`, `/criacao-de-sites-porto-nacional/`, `/garantia/` e `/duvidas/`.
 
 ## Arquitetura
 
@@ -111,7 +111,7 @@ TAG=<hash-do-commit> docker compose -f docker-compose.prod.yml up -d
 - **Textos, preços e páginas**: edite `tools/gerar_paginas.py` e rode `python tools/gerar_paginas.py`.
   Os `.html` são gerados; não edite à mão.
 - **Validar HTML** antes do push:
-  `npx html-validate@9 index.html credito/index.html servicos/*/index.html projetos/*/index.html garantia/index.html duvidas/index.html`
+  `npx html-validate@9 index.html credito/index.html criacao-de-sites-porto-nacional/index.html servicos/*/index.html projetos/*/index.html garantia/index.html duvidas/index.html`
 - **Selo "Desenvolvido por"** para sites de clientes: `credito/index.html`
 
 <br>

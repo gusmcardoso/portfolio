@@ -11,6 +11,7 @@ COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 # Só o que é público vai para a imagem (o resto é filtrado também pelo .dockerignore)
 COPY index.html robots.txt sitemap.xml /usr/share/nginx/html/
 COPY servicos/  /usr/share/nginx/html/servicos/
+COPY criacao-de-sites-porto-nacional/  /usr/share/nginx/html/criacao-de-sites-porto-nacional/
 COPY projetos/  /usr/share/nginx/html/projetos/
 COPY garantia/  /usr/share/nginx/html/garantia/
 COPY duvidas/   /usr/share/nginx/html/duvidas/

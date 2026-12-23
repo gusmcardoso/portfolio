@@ -9,6 +9,7 @@ Os .html gerados são os arquivos publicados (Vercel e Nginx); não edite os .ht
 Cada página vira pasta/index.html, então os endereços ficam limpos (/servicos/landing-page/).
 """
 
+import json
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -72,7 +73,7 @@ def ic(nome, classe='ic'):
 # ─── Conteúdo: serviços ──────────────────────────────────────────────────
 SERVICOS = [
     dict(
-        slug='landing-page', nome='Landing page', icone='raio', tag='Para captar clientes',
+        slug='landing-page', nome='Landing page', titulo='Criação de landing page', icone='raio', tag='Para captar clientes',
         preco='900', prazo='1 a 2 semanas',
         resumo='Uma página feita para uma coisa só: fazer o visitante chamar você no WhatsApp.',
         lead='Uma página única, rápida e direta, feita para transformar quem chega do Instagram, do Google ou de um anúncio em uma conversa no seu WhatsApp.',
@@ -97,7 +98,7 @@ SERVICOS = [
              ('Onde a página fica hospedada?', 'Numa hospedagem no seu nome (Vercel, por exemplo), sem mensalidade na maioria dos casos. O domínio .com.br custa cerca de R$ 40 por ano.')],
     ),
     dict(
-        slug='site-institucional', nome='Site institucional', icone='predio', tag='Para apresentar a empresa',
+        slug='site-institucional', nome='Site institucional', titulo='Site institucional para empresas', icone='predio', tag='Para apresentar a empresa',
         preco='1.800', prazo='2 a 3 semanas',
         resumo='Várias páginas para mostrar quem você é, o que faz e onde atende, com painel para editar.',
         lead='Um site completo para a sua empresa passar seriedade: quem vocês são, o que fazem, onde atendem e como falar com a equipe, tudo editável por um painel simples.',
@@ -122,7 +123,7 @@ SERVICOS = [
              ('E se eu já tiver um site?', 'Eu aproveito o domínio e o que funcionar, e cuido para os endereços antigos não quebrarem no Google.')],
     ),
     dict(
-        slug='sistema-sob-medida', nome='Sistema sob medida', icone='engrenagem', tag='Para organizar a operação',
+        slug='sistema-sob-medida', nome='Sistema sob medida', titulo='Sistema sob medida para empresas', icone='engrenagem', tag='Para organizar a operação',
         preco='5.000', prazo='conforme o escopo',
         resumo='Estoque, vendas, agenda ou o que o seu negócio precisar, do jeito que ele funciona.',
         lead='Um sistema feito para a rotina do seu negócio: estoque, vendas, agenda, cobrança ou integrações, com acesso por usuário e de qualquer lugar.',
@@ -156,7 +157,7 @@ MANUTENCAO = dict(preco='99', itens=['Hospedagem e domínio acompanhados', 'Back
 # ─── Conteúdo: projetos ──────────────────────────────────────────────────
 PROJETOS = [
     dict(
-        slug='rodokarlla', nome='Rodokarlla', tag='Site institucional · Transportadora do agro', servico='site-institucional',
+        slug='rodokarlla', nome='Rodokarlla', titulo='Rodokarlla: site para transportadora', tag='Site institucional · Transportadora do agro', servico='site-institucional',
         resumo='Site novo para uma transportadora do agro: claro, direto e com o pedido de cotação a um toque.',
         capa='/assets/img/projetos/rodokarlla-v2/thumb.webp',
         site='https://rodokarlla.com.br', codigo='',  # repositório do tema é privado (cliente)
@@ -179,7 +180,7 @@ PROJETOS = [
         resultado='Um site que cabe em poucas rolagens, mostra a empresa real e leva o cliente direto ao atendimento, monitorado 24h pelo Uivo.',
     ),
     dict(
-        slug='porto-rural', nome='Porto Rural', tag='Sistema sob medida · Agropecuária', servico='sistema-sob-medida',
+        slug='porto-rural', nome='Porto Rural', titulo='Porto Rural: sistema para loja agropecuária', tag='Sistema sob medida · Agropecuária', servico='sistema-sob-medida',
         resumo='Estoque, PDV, caixa e fiado num lugar só, para uma loja agropecuária com mais de 470 produtos.',
         capa='/assets/img/projetos/porto-rural/thumb.webp', site='', codigo='',
         desafio='Uma loja agropecuária vende de tudo: ração, arame, ferragens, veterinária e defensivos, em unidade, metro ou quilo. Controlar centenas de itens, saber o que está acabando, vender no balcão, fechar o caixa e dar entrada nas notas dos fornecedores era feito no papel e na memória.',
@@ -203,7 +204,7 @@ PROJETOS = [
         resultado='Em uso todos os dias na loja. Também foi o projeto que me ensinou quando vale integrar com um ERP de mercado em vez de construir tudo.',
     ),
     dict(
-        slug='uivo', nome='Uivo', tag='Produto próprio · Open source', servico='',
+        slug='uivo', nome='Uivo', titulo='Uivo: monitoramento de sites 24h', tag='Produto próprio · Open source', servico='',
         resumo='O monitor que vigia os sites que eu entrego: se cair, eu fico sabendo antes do cliente.',
         capa='/assets/img/projetos/uivo/thumb.webp', site='', codigo='https://github.com/gusmcardoso/uivo',
         desafio='Entregar o site é metade do trabalho. A outra metade é garantir que ele continue no ar: certificado que vence, domínio que expira, servidor que fica lento. Esperar o cliente reclamar não é um plano.',
@@ -260,11 +261,47 @@ FAQ = [
 ]
 
 
+# ─── Dados estruturados (JSON-LD) ────────────────────────────────────────
+# São dados, não código: o navegador não executa, então a CSP não precisa liberar nada.
+ROTA_LOCAL = '/criacao-de-sites-porto-nacional/'
+ID_NEGOCIO = f'{SITE}/#negocio'
+NEGOCIO_LD = {
+    '@type': 'ProfessionalService', '@id': ID_NEGOCIO, 'name': 'gmsocial', 'url': f'{SITE}/',
+    'description': 'Criação de sites, landing pages e sistemas sob medida.',
+    'logo': f'{SITE}/assets/img/apple-touch-icon.png', 'image': f'{SITE}/assets/img/og-cover.jpg',
+    'telephone': f'+{WHATS}', 'email': EMAIL, 'priceRange': f'A partir de R$ {SERVICOS[0]["preco"]}',
+    'address': {'@type': 'PostalAddress', 'addressLocality': 'Porto Nacional', 'addressRegion': 'TO', 'addressCountry': 'BR'},
+    'areaServed': [{'@type': 'City', 'name': 'Porto Nacional'}, {'@type': 'Country', 'name': 'Brasil'}],
+    'founder': {'@type': 'Person', 'name': 'Gustavo Martins', 'sameAs': [LINKEDIN, GITHUB]},
+}
+SITE_LD = {'@type': 'WebSite', '@id': f'{SITE}/#site', 'name': 'gmsocial', 'url': f'{SITE}/', 'inLanguage': 'pt-BR',
+           'publisher': {'@id': ID_NEGOCIO}}
+
+
+def servico_ld(nome, rota, preco, area=None):
+    return {'@type': 'Service', 'name': nome, 'url': SITE + rota, 'provider': {'@id': ID_NEGOCIO},
+            'areaServed': area or {'@type': 'Country', 'name': 'Brasil'},
+            'offers': {'@type': 'Offer', 'priceCurrency': 'BRL', 'url': SITE + rota,
+                       'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': 'BRL', 'minPrice': int(preco.replace('.', ''))}}}
+
+
+def trilha_ld(*itens):
+    itens = (('Início', '/'),) + itens
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + r} for i, (n, r) in enumerate(itens, 1)]}
+
+
+def json_ld(blocos):
+    """O negócio vai em toda página, porque as outras partes apontam para ele pelo @id."""
+    dados = json.dumps({'@context': 'https://schema.org', '@graph': [NEGOCIO_LD, *blocos]}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + dados.replace('<', '\\u003c') + '</script>'
+
+
 # ─── Blocos comuns ───────────────────────────────────────────────────────
 WA_PADRAO = 'Olá Gustavo, vi seu site e gostaria de começar um projeto.'
 
 
-def head(titulo, descricao, caminho, rota='/'):
+def head(titulo, descricao, caminho, rota='/', dados=()):
     url_og = f'{SITE}/assets/img/og-cover.jpg'
     return f'''<!doctype html>
 <html lang="pt-BR" class="no-js">
@@ -279,6 +316,7 @@ def head(titulo, descricao, caminho, rota='/'):
   <meta name="theme-color" content="#F6F4EE">
   <link rel="canonical" href="{SITE}{rota}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gmsocial">
   <meta property="og:url" content="{SITE}{rota}">
   <meta property="og:title" content="{e(titulo)}">
   <meta property="og:description" content="{e(descricao)}">
@@ -293,6 +331,7 @@ def head(titulo, descricao, caminho, rota='/'):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v={VERSAO}">
+  {json_ld(dados)}
 </head>
 
 <body data-pagina="{e(caminho)}">
@@ -368,6 +407,7 @@ def chamada_final(titulo='Vamos tirar do papel?',
 
 def footer():
     serv = ''.join(f'<li><a href="/servicos/{s["slug"]}/">{e(s["nome"])}</a></li>' for s in SERVICOS)
+    serv += f'<li><a href="{ROTA_LOCAL}">Sites em Porto Nacional</a></li>'
     return f'''  </main>
 
   <footer class="rodape">
@@ -534,9 +574,9 @@ def pagina_inicio():
     janelas = '\n    '.join(janela_plano(s) for s in SERVICOS)
     projetos = '\n          '.join(cartao_projeto(p, i == 2) for i, p in enumerate(PROJETOS))
     faq_top = [FAQ[0][1][0], FAQ[0][1][1], FAQ[1][1][0], FAQ[2][1][0], FAQ[2][1][1], FAQ[1][1][2]]
-    return head('Gustavo Martins — Sites, landing pages e sistemas sob medida',
+    return head('gmsocial | Sites e sistemas sob medida em Porto Nacional/TO',
                 'Sites que trazem clientes, landing pages e sistemas sob medida, com preço fechado, 90 dias de garantia e monitoramento. Porto Nacional/TO, para todo o Brasil.',
-                'inicio') + header() + f'''
+                'inicio', dados=[SITE_LD]) + header() + f'''
     <section class="capa">
       <div class="c capa__grade">
         <div class="capa__texto">
@@ -633,9 +673,10 @@ def pagina_servico(s):
         for o in SERVICOS if o['slug'] != s['slug'])
     tecnico = ''.join(f'<li class="cartao tec revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in s['tecnico'])
     msg = f"Olá Gustavo, vi a página de {s['nome'].lower()} e quero um orçamento."
-    return head(f'{s["nome"]} — Gustavo Martins',
+    return head(f'{s["titulo"]} | gmsocial',
                 f'{s["nome"]} a partir de R$ {s["preco"]}: {s["resumo"]} Preço fechado, 90 dias de garantia e monitoramento.',
-                'servico', f'/servicos/{s["slug"]}/') + header() + f'''
+                'servico', f'/servicos/{s["slug"]}/',
+                [servico_ld(s['nome'], f'/servicos/{s["slug"]}/', s['preco']), trilha_ld((s['nome'], f'/servicos/{s["slug"]}/'))]) + header() + f'''
     <section class="pag-topo">
       <div class="c pag-topo__grade">
         <div>
@@ -737,7 +778,8 @@ def pagina_projeto(p):
                if servico else '')
     outros = ''.join(cartao_projeto(o) for o in PROJETOS if o['slug'] != p['slug'])
     url = endereco_vitrine(p)
-    return head(f'{p["nome"]} — case · Gustavo Martins', p['resumo'], 'projeto', f'/projetos/{p["slug"]}/') + header() + f'''
+    return head(f'{p["titulo"]} | gmsocial', p['resumo'], 'projeto', f'/projetos/{p["slug"]}/',
+                [trilha_ld((p['nome'], f'/projetos/{p["slug"]}/'))]) + header() + f'''
     <section class="pag-topo">
       <div class="c">
         {trilha(('Projetos', '/#projetos'), (p['nome'], None))}
@@ -791,9 +833,9 @@ def pagina_projeto(p):
 
 def pagina_garantia():
     por_tipo = ''.join(f'<li class="cartao tec revela"><h3>{e(s["nome"])}</h3><p>90 dias de correção e de monitoramento a partir da publicação.</p><a class="link" href="/servicos/{s["slug"]}/">Ver plano {ic("seta", "ic ic--p")}</a></li>' for s in SERVICOS)
-    return head('Garantia de 90 dias — Gustavo Martins',
+    return head('Garantia de 90 dias e manutenção de sites | gmsocial',
                 '90 dias de correção sem custo e 90 dias de monitoramento 24h em todo projeto. Código, domínio e acessos no seu nome.',
-                'garantia', '/garantia/') + header() + f'''
+                'garantia', '/garantia/', [trilha_ld(('Garantia', '/garantia/'))]) + header() + f'''
     <section class="pag-topo pag-topo--centro">
       <div class="c c--estreito">
         {trilha(('Garantia', None))}
@@ -854,9 +896,9 @@ def pagina_garantia():
 
 def pagina_duvidas():
     grupos = ''.join(f'<div class="grupo"><h2 class="mini">{e(g)}</h2>{faq_html(qs)}</div>' for g, qs in FAQ)
-    return head('Dúvidas frequentes — Gustavo Martins',
+    return head('Quanto custa um site? Preço, prazo e garantia | gmsocial',
                 'Preço, pagamento, prazo, garantia e o que acontece depois da entrega: as dúvidas mais comuns sobre sites e sistemas sob medida.',
-                'duvidas', '/duvidas/') + header() + f'''
+                'duvidas', '/duvidas/', [trilha_ld(('Dúvidas', '/duvidas/'))]) + header() + f'''
     <section class="pag-topo pag-topo--centro">
       <div class="c c--estreito">
         {trilha(('Dúvidas', None))}
@@ -870,6 +912,91 @@ def pagina_duvidas():
     </section>
 
 ''' + chamada_final('Não achou a sua dúvida?', 'Fale direto comigo pelo WhatsApp. Respondo no mesmo dia.', 'Olá Gustavo, tenho uma dúvida.', 'Perguntar no WhatsApp') + footer()
+
+
+def pagina_porto_nacional():
+    """Página local: responde a quem pesquisa por criação de sites na cidade."""
+    casos = [
+        ('raio', 'Quero receber mais contatos', 'Uma página direta, com o seu serviço, as fotos e o botão do WhatsApp. Boa para clínica, salão, oficina e profissional liberal.', 'landing-page'),
+        ('predio', 'Quero apresentar a empresa', 'Um site com várias páginas, que você mesmo edita: quem somos, serviços, fotos, onde fica e como chegar.', 'site-institucional'),
+        ('engrenagem', 'Quero organizar a rotina', 'Estoque, vendas, caixa ou agenda num sistema feito para o jeito que o seu negócio trabalha.', 'sistema-sob-medida'),
+    ]
+    cartoes = ''.join(
+        f'<li class="cartao tec revela"><span class="icone">{ic(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
+        f'<a class="link" href="/servicos/{s}/">{e(SERV[s]["nome"])}, desde R$&nbsp;{SERV[s]["preco"]} {ic("seta", "ic ic--p")}</a></li>'
+        for i, t, d, s in casos)
+    faq = [
+        ('Quanto custa um site em Porto Nacional?', f'Comigo, uma landing page começa em R$ {SERV["landing-page"]["preco"]} e um site institucional em R$ {SERV["site-institucional"]["preco"]}. Você recebe o preço fechado por escrito antes de começar.'),
+        ('Já tenho Instagram. Preciso de site?', 'O Instagram funciona bem para quem já segue você. O site ajuda quem procura o serviço no Google e ainda não conhece a sua empresa. Um leva ao outro.'),
+        ('Com o site, eu apareço no Google?', 'O site é entregue pronto para o Google ler, mas ninguém pode garantir a posição. Também vale cuidar do Perfil da Empresa no Google, com endereço, horário, fotos e o link certo.'),
+        ('Você atende outras cidades?', 'Sim. Moro em Porto Nacional e atendo o Brasil todo por WhatsApp e chamada de vídeo.'),
+    ]
+    msg = 'Olá Gustavo, tenho um negócio em Porto Nacional e quero um site.'
+    return head('Criação de sites em Porto Nacional/TO | gmsocial',
+                f'Criação de sites em Porto Nacional/TO a partir de R$ {SERV["landing-page"]["preco"]}, com preço fechado, 90 dias de garantia e tudo no seu nome. Fale direto com quem faz.',
+                'porto-nacional', ROTA_LOCAL,
+                [servico_ld('Criação de sites em Porto Nacional', ROTA_LOCAL, SERV['landing-page']['preco'], {'@type': 'City', 'name': 'Porto Nacional'}),
+                 trilha_ld(('Criação de sites em Porto Nacional', ROTA_LOCAL))]) + header() + f'''
+    <section class="pag-topo">
+      <div class="c pag-topo__grade">
+        <div>
+          {trilha(('Criação de sites em Porto Nacional', None))}
+          <h1 class="pag-topo__titulo">Criação de sites em Porto Nacional</h1>
+          <p class="pag-topo__lead">Eu moro aqui e faço sites, landing pages e sistemas para empresas da cidade. Você fala direto com quem faz e sabe o preço antes de começar.</p>
+        </div>
+        <aside class="caixa-preco">
+          <p class="caixa-preco__valor"><small>a partir de</small> R$ {SERV['landing-page']['preco']}</p>
+          <p class="caixa-preco__linha">{ic('relogio', 'ic ic--p')} Prazo: de 1 a 3 semanas</p>
+          <p class="caixa-preco__linha">{ic('escudo', 'ic ic--p')} 90 dias de garantia + monitoramento</p>
+          <a class="btn btn--escuro" href="{wa(msg)}" target="_blank" rel="noopener">Quero um orçamento</a>
+          <a class="btn btn--linha" href="#seu-caso">Ver as opções</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="secao secao--branca" id="pesquisa">
+      <div class="c duas">
+        <div class="revela">
+          <h2 class="titulo titulo--p">Pouca empresa da cidade mostra um site</h2>
+          <p class="prosa">Em dezembro de 2026, olhei no Google as fichas de 270 empresas de Porto Nacional, de 12 setores. Em 237 delas, quase 9 em cada 10, não havia um site próprio. Quem procura o serviço acaba decidindo pela nota e pela distância, sem ver o que você faz de diferente.</p>
+        </div>
+        <div class="cartao revela">
+          <p class="mini">Sem site próprio na ficha</p>
+          {lista_seta(['Hotéis e pousadas: 13 de 16', 'Dentistas: 34 de 43', 'Todos os setores: 237 de 270'])}
+          <p class="aviso">Conta o que aparece na ficha do Google. Uma empresa pode ter site e não ter colocado o link lá.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="seu-caso">
+      <div class="c">
+        {cabeca_secao('O que o seu negócio precisa?', 'Escolha pelo objetivo. Se não souber, me conte e eu digo.')}
+        <ul class="tecs">{cartoes}</ul>
+      </div>
+    </section>
+
+    <section class="secao secao--branca" id="projetos-daqui">
+      <div class="c">
+        {cabeca_secao('Feitos aqui, em uso', 'Uma transportadora e uma loja agropecuária de Porto Nacional.')}
+        <div class="projetos">{cartao_projeto(PROJ['rodokarlla'])}{cartao_projeto(PROJ['porto-rural'])}</div>
+      </div>
+    </section>
+
+    <section class="secao" id="como-funciona">
+      <div class="c">
+        {cabeca_secao('Como funciona', 'Quatro etapas, do primeiro oi ao site no ar.', centro=False)}
+        {passos_html(PASSOS)}
+      </div>
+    </section>
+
+    <section class="secao secao--branca" id="duvidas-local">
+      <div class="c c--estreito">
+        {cabeca_secao('Dúvidas comuns')}
+        {faq_html(faq)}
+      </div>
+    </section>
+
+''' + chamada_final('Vamos conversar?', msg=msg, botao='Chamar no WhatsApp') + footer()
 
 
 def gravar(caminho, html):
@@ -886,9 +1013,10 @@ if __name__ == '__main__':
         gravar(f'servicos/{s["slug"]}/index.html', pagina_servico(s))
     for p in PROJETOS:
         gravar(f'projetos/{p["slug"]}/index.html', pagina_projeto(p))
+    gravar(f'{ROTA_LOCAL.strip("/")}/index.html', pagina_porto_nacional())
     gravar('garantia/index.html', pagina_garantia())
     gravar('duvidas/index.html', pagina_duvidas())
-    rotas = ['/'] + [f'/servicos/{s["slug"]}/' for s in SERVICOS] + [f'/projetos/{p["slug"]}/' for p in PROJETOS] + ['/garantia/', '/duvidas/']
+    rotas = ['/', ROTA_LOCAL] + [f'/servicos/{s["slug"]}/' for s in SERVICOS] + [f'/projetos/{p["slug"]}/' for p in PROJETOS] + ['/garantia/', '/duvidas/']
     urls = ''.join(f'  <url><loc>{SITE}{r}</loc></url>\n' for r in rotas)
     gravar('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     gravar('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
